@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>خدماتنا وحزمنا — لوفينغ هومز</title>
+    <meta name="description"
+        content="اختر الحزمة المناسبة لكلبك: المميزة، الكلاسيكية، أو اليومية. خدمات فاخرة بأسعار تنافسية." />
+    <link rel="stylesheet" href="main.css" />
+    <style>
+        .page-hero {
+            background: linear-gradient(135deg, #EEF7F0, #FEF0DF);
+            padding: calc(var(--nav-height) + 60px) 0 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-hero::before {
+            content: '⭐';
+            font-size: 12rem;
+            opacity: 0.05;
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        /* Packages */
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-xl);
+            align-items: start;
+        }
+
+        .package-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            border: 2px solid var(--color-border);
+            overflow: hidden;
+            transition: all var(--transition);
+            box-shadow: var(--shadow-card);
+            position: relative;
+        }
+
+        .package-card.featured {
+            border-color: var(--color-primary);
+            transform: scale(1.03);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .package-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: var(--shadow-md);
+        }
+
+        .package-card.featured:hover {
+            transform: translateY(-10px) scale(1.04);
+        }
+
+        .package-badge-popular {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--color-primary);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: var(--radius-full);
+        }
+
+        .package-header {
+            padding: var(--space-xl) var(--space-lg) var(--space-lg);
+            text-align: center;
+        }
+
+        .package-icon {
+            font-size: 3rem;
+            margin-bottom: var(--space-md);
+            display: block;
+        }
+
+        .package-name {
+            font-size: 1.4rem;
+            color: var(--color-primary-dark);
+            margin-bottom: 6px;
+        }
+
+        .package-tagline {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            margin-bottom: var(--space-lg);
+        }
+
+        .package-price {
+            display: inline-block;
+            background: var(--color-accent);
+            color: var(--color-primary-dark);
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            padding: 8px 20px;
+            border-radius: var(--radius-full);
+        }
+
+        .package-price span {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .package-divider {
+            height: 1px;
+            background: var(--color-border);
+            margin: 0 var(--space-lg);
+        }
+
+        .package-features {
+            padding: var(--space-lg);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .pkg-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+        }
+
+        .pkg-feature .check {
+            color: var(--color-secondary);
+            font-size: 1rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .pkg-feature strong {
+            color: var(--color-text);
+        }
+
+        .package-cta {
+            padding: var(--space-md) var(--space-lg) var(--space-xl);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+
+        .package-cta .btn {
+            text-align: center;
+            justify-content: center;
+        }
+
+        /* Compare table */
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+        }
+
+        .compare-table th {
+            background: var(--color-bg-alt);
+            padding: 14px 18px;
+            text-align: right;
+            font-weight: 700;
+            color: var(--color-text);
+            border-bottom: 2px solid var(--color-border);
+        }
+
+        .compare-table th:not(:first-child) {
+            text-align: center;
+        }
+
+        .compare-table td {
+            padding: 12px 18px;
+            border-bottom: 1px solid var(--color-border);
+            color: var(--color-text-muted);
+        }
+
+        .compare-table td:not(:first-child) {
+            text-align: center;
+        }
+
+        .compare-table tr:hover td {
+            background: var(--color-bg-alt);
+        }
+
+        .compare-table .check-yes {
+            color: var(--color-secondary);
+            font-size: 1.2rem;
+        }
+
+        .compare-table .check-no {
+            color: #ccc;
+            font-size: 1.2rem;
+        }
+
+        /* Custom package */
+        .custom-package {
+            background: linear-gradient(135deg, var(--color-secondary), #3a6147);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl) var(--space-xl);
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: var(--space-xl);
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .custom-package::before {
+            content: '🐕';
+            font-size: 8rem;
+            opacity: 0.1;
+            position: absolute;
+            left: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .custom-package h2,
+        .custom-package h3 {
+            color: white;
+        }
+
+        .custom-package p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: var(--space-sm);
+        }
+
+        /* FAQ accordion */
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+
+        .faq-item {
+            background: white;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: var(--space-lg) var(--space-lg);
+            text-align: right;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--color-text);
+            cursor: pointer;
+            transition: background var(--transition);
+        }
+
+        .faq-question:hover {
+            background: var(--color-bg-alt);
+        }
+
+        .faq-arrow {
+            font-size: 0.8rem;
+            transition: transform var(--transition);
+        }
+
+        .faq-item.open .faq-arrow {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            padding: 0 var(--space-lg);
+            color: var(--color-text-muted);
+            font-size: 0.95rem;
+        }
+
+        .faq-answer p {
+            padding-bottom: var(--space-lg);
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 200px;
+        }
+
+        @media (max-width: 900px) {
+            .packages-grid {
+                grid-template-columns: 1fr;
+                max-width: 480px;
+                margin: 0 auto;
+            }
+
+            .package-card.featured {
+                transform: none;
+            }
+
+            .custom-package {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" role="navigation" aria-label="القائمة الرئيسية">
+        <div class="container">
+            <a href="index.html" class="nav-logo"><span class="paw" aria-hidden="true">🐾</span> لوفينغ هومز</a>
+            <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="navMenu"
+                aria-label="فتح القائمة">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu" role="menubar">
+        <li role="none"><a href="index.html" class="nav-link" role="menuitem" data-i18n="nav-home">الرئيسية</a></li>
+        <li role="none"><a href="facilities.html" class="nav-link" role="menuitem" data-i18n="nav-facilities">مرافقنا</a></li>
+        <li role="none"><a href="services.html" class="nav-link active" role="menuitem" data-i18n="nav-services">خدماتنا</a></li>
+        <li role="none"><a href="gallery.html" class="nav-link" role="menuitem" data-i18n="nav-gallery">معرض الصور</a></li>
+        <li role="none"><a href="about.html" class="nav-link" role="menuitem" data-i18n="nav-about">عنا</a></li>
+        <li role="none"><a href="reviews.html" class="nav-link" role="menuitem" data-i18n="nav-reviews">آراء عملائنا</a></li>
+        <li role="none"><a href="rating.html" class="nav-link" role="menuitem" data-i18n="nav-rating">تقييم الموقع</a></li>
+        <li role="none"><a href="booking.html" class="nav-link nav-cta" role="menuitem" data-i18n="nav-book">احجز الآن 🐶</a></li>
+      </ul>
+            <button class="settings-btn" id="settingsBtn" aria-label="الإعدادات" aria-expanded="false"
+                aria-controls="settingsPanel">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path
+                        d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.92c.04-.34.07-.69.07-1.08s-.03-.74-.07-1.08l2.32-1.82c.21-.16.27-.46.13-.7l-2.2-3.82c-.13-.24-.42-.32-.66-.24l-2.74 1.1c-.57-.44-1.18-.79-1.85-1.05l-.41-2.92c-.05-.26-.27-.46-.55-.46H9.79c-.27 0-.5.2-.54.46l-.41 2.92c-.67.26-1.28.61-1.85 1.05l-2.74-1.1c-.24-.08-.53 0-.66.24l-2.2 3.82c-.14.24-.08.54.13.7l2.32 1.82c-.04.34-.07.69-.07 1.08s.03.74.07 1.08L2.52 14.4c-.21.16-.27.46-.13.7l2.2 3.82c.13.24.42.32.66.24l2.74-1.1c.57.44 1.18.79 1.85 1.05l.41 2.92c.04.26.27.46.54.46h4.41c.27 0 .5-.2.54-.46l.41-2.92c.67-.26 1.28-.61 1.85-1.05l2.74 1.1c.24.08.53 0 .66-.24l2.2-3.82c.14-.24.08-.54-.13-.7l-2.32-1.82z" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Settings Panel -->
+    <div class="settings-panel" id="settingsPanel" role="dialog" aria-label="الإعدادات" aria-modal="false">
+        <div class="settings-panel-header">
+            <h4 data-i18n="settings-title">الإعدادات</h4>
+            <button class="settings-close" id="settingsClose" aria-label="إغلاق">✕</button>
+        </div>
+        <div class="settings-section">
+            <div class="toggle-row" id="darkModeToggle" role="button" aria-pressed="false" tabindex="0">
+                <span class="toggle-row-label" data-i18n="dark-mode-label">🌙 الوضع الليلي</span>
+                <div class="toggle-switch" aria-hidden="true">
+                    <div class="toggle-track"></div>
+                    <div class="toggle-thumb"></div>
+                </div>
+            </div>
+        </div>
+        <div class="settings-section">
+            <span class="settings-label" data-i18n="lang-label">اللغة</span>
+            <div class="lang-selector">
+                <button class="lang-btn active" data-lang="ar">🇸🇦 العربية</button>
+                <button class="lang-btn" data-lang="en">🇬🇧 English</button>
+            </div>
+        </div>
+        <div class="settings-section">
+            <span class="settings-label" data-i18n="font-label">حجم الخط</span>
+            <div class="font-slider-container">
+                <div class="font-slider-labels"><span data-i18n="font-small">صغير</span><span
+                        data-i18n="font-large">كبير</span></div>
+                <div class="font-size-steps" role="group">
+                    <button class="font-step-btn" data-level="1"></button><button class="font-step-btn"
+                        data-level="2"></button>
+                    <button class="font-step-btn" data-level="3"></button><button class="font-step-btn filled"
+                        data-level="4"></button>
+                    <button class="font-step-btn" data-level="5"></button><button class="font-step-btn"
+                        data-level="6"></button>
+                    <button class="font-step-btn" data-level="7"></button><button class="font-step-btn"
+                        data-level="8"></button>
+                    <button class="font-step-btn" data-level="9"></button><button class="font-step-btn"
+                        data-level="10"></button>
+                </div>
+                <div class="font-size-actions">
+                    <button class="font-action-btn" id="fontMinus">−</button>
+                    <span class="font-size-value" id="fontSizeValue">100%</span>
+                    <button class="font-action-btn" id="fontPlus">+</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Hero -->
+    <section class="page-hero" aria-labelledby="services-heading">
+        <div class="container">
+            <span class="badge animate-fade-in">⭐ خدماتنا وحزمنا</span>
+            <h1 id="services-heading" class="animate-fade-in animate-delay-1">خدمات تليق بكلبك الملكي</h1>
+            <p class="animate-fade-in animate-delay-2">اختر الحزمة المثالية التي تناسب احتياجات كلبك وميزانيتك</p>
+        </div>
+    </section>
+
+    <!-- Packages -->
+    <section class="section" aria-labelledby="packages-heading">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="badge">حزمنا</span>
+                <h2 id="packages-heading">ثلاث حزم، لا حدود للسعادة</h2>
+                <p>كل حزمة مصممة بعناية لتلبية احتياجات مختلفة — جميعها تضمن سعادة كلبك</p>
+            </div>
+            <div class="packages-grid">
+
+                <!-- Premium -->
+                <div class="package-card featured reveal">
+                    <span class="package-badge-popular">الأكثر طلباً ⭐</span>
+                    <div class="package-header">
+                        <span class="package-icon" aria-hidden="true">👑</span>
+                        <h3 class="package-name">الحزمة المميزة</h3>
+                        <p class="package-tagline">تجربة ملكية لكلبك المميز</p>
+                        <div class="package-price">من 150 ريال <span>/ يوم</span></div>
+                    </div>
+                    <div class="package-divider"></div>
+                    <ul class="package-features" aria-label="ميزات الحزمة المميزة">
+                        <li class="pkg-feature"><span class="check" aria-hidden="true">✅</span>
+                            <div><strong>4 جولات مشي</strong> يومياً في مسارات متنوعة</div>
+                        </li>
+                        <li class="pkg-feature"><span class="check" aria-hidden="true">✅</span>
+                            <div><strong>4 أنشطة يومية</strong>: تدريب، لعب، سباحة، صالة ألعاب</div>
+                        </li>
+                        <li class="pkg-feature"><span class="check" aria-hidden="true">✅</span>
+                            <div><strong>مساحة عشب خاصة</strong> لكلبك وحده</div>
+                        </li>
+                        <li class="pkg-feature"><span class="check" aria-hidden="true">✅</span>
+                            <div><strong>تحديثات يومية بالصور</strong> والفيديو لأصحابه</div>
+                        </li>
+                        <li class="pkg-feature"><span class="check" aria-hidden="true">✅</span>
+                            <div><strong>مكافآت وهدايا</strong> يومية (مكافآت، مأكولات)</div>
+                        </li>
+                        <li class="pkg-feature"><span class="check" aria-hidden="true">✅</span>
+                            <div><strong>جلسة حلاقة مجانية</strong> مع كل إقامة</div>
+                        </li>
+                        <li class="pkg-feature"><span class="check" aria-hidden="true">✅</span>
+                            <div><strong>غرفة مميزة</strong> مع تلفزيون وتدفئة تحت الأرضية</div>
+                        </li>
+                        <li class="pkg-feature"><span class="check" aria-hidden="true">✅</span>
+                            <div><strong>فحص بيطري</strong> يومي شامل</div>
+                        </li>
+                    </ul>
+                    <div class="package-cta">
+                        <a href="booking.html" class="btn btn-primary">احجز الحزمة المميزة</a>
+                        <a href="booking.html" class="btn btn-secondary btn-sm">اطلب المزيد من المعلومات</a>
+                    </div>
+                </div>
+
+                <!-- Classic -->
+                <div class="package-card reveal animate-delay-1">
+                    <div class="package-header">
+                        <span class="package-icon" aria-hidden="true">🌟</span>
+                        <h3 class="package-name">الحزمة الكلاسيكية</h3>
+                        <p class="package-tagline">راحة وأنشطة لكلب نشيط</p>
+                        <div class="package-price">من 90 ريال <span>/ يوم</span></div>
+                    </div>
+                    <div class="package-divider"></div>
+                    <ul class="package-features" aria-label="ميزات الحزمة الكلاسيكية">
+                        <li class="pkg-feature"><span class="check" aria-hidden="true">✅</span>
+                            <div><strong>3 جولات مشي</strong> يومياً</div>
+                        </li>
+                        <li class="pkg-feature"><span class="check" aria-hidden="true">✅</span>
+                            <div><strong>3 أنشطة يومية</strong> متنوعة</div>
+                        </li>
+                        <li class="pkg-feature"><span class="check" aria-hidden="true">✅</span>
+                            <div><strong>حظيرة اللعب</strong> الداخلية المجهزة</div>
+                        </li>
+                        <li class="pkg-feature"><span class="check" aria-hidden="true">✅</span>
+                            <div><strong>منطقة استرخاء</strong> هادئة ومريحة</div>
+                        </li>
+                        <li class="pkg-feature"><span class="check" aria-hidden="true">✅</span>
+                            <div><strong>جلسة حلاقة وتنظيف</strong> (مرة في الأسبوع)</div>
+                        </li>
+                        <li class="pkg-feature"><span class="check" aria-hidden="true">✅</span>
+                            <div><strong>صور دورية</strong> كل يومين</div>
+                        </li>
+                        <li class="pkg-feature"><span class="check" aria-hidden="true">✅</span>
+                            <div><strong>غرفة مريحة</strong> مع تدفئة</div>
+                        </li>
+                    </ul>
+                    <div class="package-cta">
+                        <a href="booking.html" class="btn btn-primary">احجز الحزمة الكلاسيكية</a>
+                        <a href="booking.html" class="btn btn-secondary btn-sm">اطلب المزيد من المعلومات</a>
+                    </div>
+                </div>
+
+                <!-- Daily -->
+                <div class="package-card reveal animate-delay-2">
+                    <div class="package-header">
+                        <span class="package-icon" aria-hidden="true">☀️</span>
+                        <h3 class="package-name">الحزمة اليومية</h3>
+                        <p class="package-tagline">مثالية للزيارات القصيرة</p>
+                        <div class="package-price">من 55 ريال <span>/ يوم</span></div>
+                    </div>
+                    <div class="package-divider"></div>
+                    <ul class="package-features" aria-label="ميزات الحزمة اليومية">
+                        <li class="pkg-feature"><span class="check" aria-hidden="true">✅</span>
+                            <div><strong>جولتا مشي</strong> يومياً</div>
+                        </li>
+                        <li class="pkg-feature"><span class="check" aria-hidden="true">✅</span>
+                            <div><strong>منطقة لعب خارجية</strong> والاستمتاع بالهواء</div>
+                        </li>
+                        <li class="pkg-feature"><span class="check" aria-hidden="true">✅</span>
+                            <div><strong>مسار رشاقة</strong> للنشاط البدني</div>
+                        </li>
+                        <li class="pkg-feature"><span class="check" aria-hidden="true">✅</span>
+                            <div><strong>حفر الرمل</strong> — النشاط المفضل للكلاب!</div>
+                        </li>
+                        <li class="pkg-feature"><span class="check" aria-hidden="true">✅</span>
+                            <div><strong>وجبات يومية</strong> صحية ومتوازنة</div>
+                        </li>
+                        <li class="pkg-feature"><span class="check" aria-hidden="true">✅</span>
+                            <div><strong>مراقبة صحية</strong> أساسية</div>
+                        </li>
+                    </ul>
+                    <div class="package-cta">
+                        <a href="booking.html" class="btn btn-primary">احجز الحزمة اليومية</a>
+                        <a href="booking.html" class="btn btn-secondary btn-sm">اطلب المزيد من المعلومات</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Compare table -->
+    <section class="section section-alt" aria-labelledby="compare-heading">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="badge">مقارنة الحزم</span>
+                <h2 id="compare-heading">اختر الأنسب لكلبك</h2>
+            </div>
+            <div style="overflow-x:auto;" class="reveal">
+                <table class="compare-table" role="table" aria-label="جدول مقارنة الحزم">
+                    <thead>
+                        <tr>
+                            <th scope="col">الميزة</th>
+                            <th scope="col">👑 المميزة</th>
+                            <th scope="col">🌟 الكلاسيكية</th>
+                            <th scope="col">☀️ اليومية</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>جولات المشي اليومية</td>
+                            <td>4 جولات</td>
+                            <td>3 جولات</td>
+                            <td>جولتان</td>
+                        </tr>
+                        <tr>
+                            <td>الأنشطة اليومية</td>
+                            <td>4 أنشطة</td>
+                            <td>3 أنشطة</td>
+                            <td>نشاطان</td>
+                        </tr>
+                        <tr>
+                            <td>مساحة عشب خاصة</td>
+                            <td class="check-yes">✔</td>
+                            <td class="check-no">✘</td>
+                            <td class="check-no">✘</td>
+                        </tr>
+                        <tr>
+                            <td>تحديثات وصور يومية</td>
+                            <td class="check-yes">✔</td>
+                            <td>كل يومين</td>
+                            <td class="check-no">✘</td>
+                        </tr>
+                        <tr>
+                            <td>مكافآت وهدايا</td>
+                            <td class="check-yes">✔</td>
+                            <td class="check-no">✘</td>
+                            <td class="check-no">✘</td>
+                        </tr>
+                        <tr>
+                            <td>جلسة حلاقة وتنظيف</td>
+                            <td>يومي</td>
+                            <td>أسبوعي</td>
+                            <td class="check-no">✘</td>
+                        </tr>
+                        <tr>
+                            <td>حوض السباحة</td>
+                            <td class="check-yes">✔</td>
+                            <td>اختياري</td>
+                            <td class="check-no">✘</td>
+                        </tr>
+                        <tr>
+                            <td>مسار رشاقة</td>
+                            <td class="check-yes">✔</td>
+                            <td class="check-yes">✔</td>
+                            <td class="check-yes">✔</td>
+                        </tr>
+                        <tr>
+                            <td>فحص بيطري يومي</td>
+                            <td class="check-yes">✔</td>
+                            <td>دوري</td>
+                            <td>أساسي</td>
+                        </tr>
+                        <tr>
+                            <td>غرفة مع تلفزيون</td>
+                            <td class="check-yes">✔</td>
+                            <td class="check-no">✘</td>
+                            <td class="check-no">✘</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Package -->
+    <section class="section">
+        <div class="container">
+            <div class="custom-package reveal">
+                <div>
+                    <h2>حزمة مخصصة لكلبك الخاص 🐕</h2>
+                    <p>هل لكلبك احتياجات خاصة؟ نقدم حزماً مخصصة تماماً وفق مدة الإقامة وطبيعة كلبك وميزانيتك. تواصل معنا
+                        الآن لنصمم الحزمة المثالية!</p>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:var(--space-sm);min-width:200px;">
+                    <a href="booking.html" class="btn"
+                        style="background:white;color:var(--color-secondary);font-weight:700;text-align:center;justify-content:center;">تواصل
+                        معنا الآن</a>
+                    <a href="tel:+85221234567" class="btn"
+                        style="border:2px solid rgba(255,255,255,0.5);color:white;text-align:center;justify-content:center;">📞
+                        اتصل بنا</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" aria-labelledby="faq-heading">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="badge">الأسئلة الشائعة</span>
+                <h2 id="faq-heading">أسئلة وأجوبة</h2>
+            </div>
+            <div class="faq-list reveal" style="max-width:760px;margin:0 auto;">
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        هل يمكنني تغيير الحزمة خلال فترة الإقامة؟
+                        <span class="faq-arrow" aria-hidden="true">▼</span>
+                    </button>
+                    <div class="faq-answer" role="region">
+                        <p>نعم، يمكنك الترقية أو تخفيض الحزمة في أي وقت بالتواصل مع فريقنا. يسعدنا تعديل الخدمات وفق
+                            احتياجاتك.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        هل هناك خصومات للإقامات الطويلة؟
+                        <span class="faq-arrow" aria-hidden="true">▼</span>
+                    </button>
+                    <div class="faq-answer" role="region">
+                        <p>بالتأكيد! نقدم خصومات تصل إلى 20% للإقامات التي تتجاوز أسبوعاً، وعروض خاصة للعملاء المنتظمين.
+                        </p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        هل يمكن إرسال عدة كلاب من نفس العائلة؟
+                        <span class="faq-arrow" aria-hidden="true">▼</span>
+                    </button>
+                    <div class="faq-answer" role="region">
+                        <p>نعم! نوفر خصماً خاصاً للكلاب المتعددة من نفس العائلة، ويمكنهم الإقامة في غرف مجاورة مع أوقات
+                            لعب مشتركة.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        ما هي طريقة الدفع المتاحة؟
+                        <span class="faq-arrow" aria-hidden="true">▼</span>
+                    </button>
+                    <div class="faq-answer" role="region">
+                        <p>نقبل الدفع نقداً، بالبطاقة الائتمانية/المدى، وعبر التحويل البنكي. يمكن دفع رسوم للحجز مقدماً
+                            والباقي عند التسجيل.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">🐾 لوفينغ هومز</div>
+                    <p class="footer-desc">فندق كلاب فاخر يوفر رعاية متكاملة وحباً حقيقياً.</p>
+                    <div class="footer-social" aria-label="وسائل التواصل الاجتماعي">
+                        <a href="#" class="social-icon" aria-label="فيسبوك">📘</a>
+                        <a href="#" class="social-icon" aria-label="إنستغرام">📷</a>
+                        <a href="#" class="social-icon" aria-label="واتساب">💬</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h5>الصفحات</h5>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="facilities.html">مرافقنا</a></li>
+                        <li><a href="services.html">خدماتنا</a></li>
+                        <li><a href="gallery.html">معرض الصور</a></li>
+                        <li><a href="about.html">عنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>حزمنا</h5>
+                    <ul>
+                        <li><a href="services.html">الحزمة المميزة</a></li>
+                        <li><a href="services.html">الحزمة الكلاسيكية</a></li>
+                        <li><a href="services.html">الحزمة اليومية</a></li>
+                        <li><a href="booking.html">حزمة مخصصة</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>تواصل معنا</h5>
+                    <ul>
+                        <li><a href="tel:+85221234567">📞 +852 2123 4567</a></li>
+                        <li><a href="mailto:hello@lovinghomes.com">✉️ hello@lovinghomes.com</a></li>
+                        <li><a href="booking.html">📅 احجز الآن</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom"><span>© 2025 لوفينغ هومز 🐾</span></div>
+        </div>
+    </footer>
+
+    <button class="access-btn" id="accessBtn" aria-label="إمكانية الوصول" aria-expanded="false"
+        aria-controls="accessPanel">♿</button>
+    <div class="access-panel" id="accessPanel" role="dialog" aria-label="إمكانية الوصول">
+        <h4>إمكانية الوصول</h4>
+        <div class="access-controls">
+            <button class="access-control-btn" data-action="high-contrast">🎨 تباين عالي</button>
+            <button class="access-control-btn" data-action="large-text">🔤 تكبير النص</button>
+            <button class="access-control-btn" data-action="reduce-motion">🎞️ تقليل الحركة</button>
+            <button class="access-control-btn" data-action="reset">↩️ إعادة ضبط</button>
+        </div>
+    </div>
+    <button class="back-top" id="backTop" aria-label="العودة للأعلى">▲</button>
+
+    <script src="main.js"></script>
+    <script>
+        // FAQ accordion
+        document.querySelectorAll('.faq-question').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.closest('.faq-item');
+                const isOpen = item.classList.contains('open');
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+                document.querySelectorAll('.faq-question').forEach(b => b.setAttribute('aria-expanded', 'false'));
+                if (!isOpen) {
+                    item.classList.add('open');
+                    btn.setAttribute('aria-expanded', 'true');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
+

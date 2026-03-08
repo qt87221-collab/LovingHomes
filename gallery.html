@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>معرض الصور — لوفينغ هومز</title>
+    <meta name="description" content="شاهد صور كلابنا السعيدة في أنشطتهم اليومية داخل فندق لوفينغ هومز الفاخر." />
+    <link rel="stylesheet" href="main.css" />
+    <style>
+        .page-hero {
+            background: linear-gradient(135deg, #FDF8F3, #EEF7F0);
+            padding: calc(var(--nav-height) + 60px) 0 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-hero::before {
+            content: '📸';
+            font-size: 12rem;
+            opacity: 0.05;
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        /* Filter tabs */
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            justify-content: center;
+            margin-bottom: var(--space-2xl);
+        }
+
+        .filter-tab {
+            padding: 10px 22px;
+            border-radius: var(--radius-full);
+            border: 2px solid var(--color-border);
+            background: white;
+            font-weight: 700;
+            font-size: 0.88rem;
+            color: var(--color-text-muted);
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .filter-tab:hover,
+        .filter-tab.active {
+            background: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+            box-shadow: 0 4px 16px rgba(201, 125, 78, 0.35);
+        }
+
+        /* Gallery grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-md);
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            aspect-ratio: 1;
+            cursor: pointer;
+            box-shadow: var(--shadow-card);
+            transition: transform var(--transition);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+
+        .gallery-item.wide {
+            grid-column: span 2;
+            aspect-ratio: 2/1;
+        }
+
+        .gallery-item.tall {
+            grid-row: span 2;
+            aspect-ratio: 1/2;
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.06);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(61, 43, 31, 0.75) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity var(--transition);
+            display: flex;
+            align-items: flex-end;
+            padding: var(--space-md);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-caption {
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .gallery-zoom {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            opacity: 0;
+            transition: opacity var(--transition);
+        }
+
+        .gallery-item:hover .gallery-zoom {
+            opacity: 1;
+        }
+
+        .gallery-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0, 0, 0, 0.92);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .lightbox-inner {
+            position: relative;
+            max-width: 90vw;
+            max-height: 90vh;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .lightbox-img {
+            max-width: 90vw;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: var(--radius-lg);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 12px;
+            left: 16px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            transition: background var(--transition);
+        }
+
+        .lightbox-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .lightbox-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: var(--space-md);
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+            color: white;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            transition: background var(--transition);
+        }
+
+        .lightbox-nav:hover {
+            background: var(--color-primary);
+        }
+
+        .lightbox-prev {
+            right: -60px;
+        }
+
+        .lightbox-next {
+            left: -60px;
+        }
+
+        /* Emoji gallery items for demo */
+        .gallery-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            background: linear-gradient(135deg, var(--color-bg-alt), var(--color-accent));
+        }
+
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-item.wide {
+                grid-column: span 1;
+                aspect-ratio: 1;
+            }
+
+            .gallery-item.tall {
+                grid-row: span 1;
+                aspect-ratio: 1;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" role="navigation" aria-label="القائمة الرئيسية">
+        <div class="container">
+            <a href="index.html" class="nav-logo"><span class="paw" aria-hidden="true">🐾</span> لوفينغ هومز</a>
+            <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="navMenu"
+                aria-label="فتح القائمة">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu" role="menubar">
+                <li role="none"><a href="index.html" class="nav-link" role="menuitem" data-i18n="nav-home">الرئيسية</a>
+                </li>
+                <li role="none"><a href="facilities.html" class="nav-link" role="menuitem"
+                        data-i18n="nav-facilities">مرافقنا</a></li>
+                <li role="none"><a href="services.html" class="nav-link" role="menuitem"
+                        data-i18n="nav-services">خدماتنا</a></li>
+                <li role="none"><a href="gallery.html" class="nav-link active" role="menuitem"
+                        data-i18n="nav-gallery">معرض الصور</a></li>
+                <li role="none"><a href="about.html" class="nav-link" role="menuitem" data-i18n="nav-about">عنا</a></li>
+                <li role="none"><a href="reviews.html" class="nav-link" role="menuitem" data-i18n="nav-reviews">آراء
+                        عملائنا</a></li>
+                <li role="none"><a href="rating.html" class="nav-link" role="menuitem" data-i18n="nav-rating">تقييم
+                        الموقع</a></li>
+                <li role="none"><a href="booking.html" class="nav-link nav-cta" role="menuitem"
+                        data-i18n="nav-book">احجز الآن 🐶</a></li>
+            </ul>
+            <button class="settings-btn" id="settingsBtn" aria-label="الإعدادات" aria-expanded="false"
+                aria-controls="settingsPanel">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path
+                        d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.92c.04-.34.07-.69.07-1.08s-.03-.74-.07-1.08l2.32-1.82c.21-.16.27-.46.13-.7l-2.2-3.82c-.13-.24-.42-.32-.66-.24l-2.74 1.1c-.57-.44-1.18-.79-1.85-1.05l-.41-2.92c-.05-.26-.27-.46-.55-.46H9.79c-.27 0-.5.2-.54.46l-.41 2.92c-.67.26-1.28.61-1.85 1.05l-2.74-1.1c-.24-.08-.53 0-.66.24l-2.2 3.82c-.14.24-.08.54.13.7l2.32 1.82c-.04.34-.07.69-.07 1.08s.03.74.07 1.08L2.52 14.4c-.21.16-.27.46-.13.7l2.2 3.82c.13.24.42.32.66.24l2.74-1.1c.57.44 1.18.79 1.85 1.05l.41 2.92c.04.26.27.46.54.46h4.41c.27 0 .5-.2.54-.46l.41-2.92c.67-.26 1.28-.61 1.85-1.05l2.74 1.1c.24.08.53 0 .66-.24l2.2-3.82c.14-.24.08-.54-.13-.7l-2.32-1.82z" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Settings Panel -->
+    <div class="settings-panel" id="settingsPanel" role="dialog" aria-label="الإعدادات" aria-modal="false">
+        <div class="settings-panel-header">
+            <h4 data-i18n="settings-title">الإعدادات</h4>
+            <button class="settings-close" id="settingsClose" aria-label="إغلاق">✕</button>
+        </div>
+        <div class="settings-section">
+            <div class="toggle-row" id="darkModeToggle" role="button" aria-pressed="false" tabindex="0">
+                <span class="toggle-row-label" data-i18n="dark-mode-label">🌙 الوضع الليلي</span>
+                <div class="toggle-switch" aria-hidden="true">
+                    <div class="toggle-track"></div>
+                    <div class="toggle-thumb"></div>
+                </div>
+            </div>
+        </div>
+        <div class="settings-section">
+            <span class="settings-label" data-i18n="lang-label">اللغة</span>
+            <div class="lang-selector">
+                <button class="lang-btn active" data-lang="ar">🇸🇦 العربية</button>
+                <button class="lang-btn" data-lang="en">🇬🇧 English</button>
+            </div>
+        </div>
+        <div class="settings-section">
+            <span class="settings-label" data-i18n="font-label">حجم الخط</span>
+            <div class="font-slider-container">
+                <div class="font-slider-labels"><span data-i18n="font-small">صغير</span><span
+                        data-i18n="font-large">كبير</span></div>
+                <div class="font-size-steps" role="group">
+                    <button class="font-step-btn" data-level="1"></button><button class="font-step-btn"
+                        data-level="2"></button>
+                    <button class="font-step-btn" data-level="3"></button><button class="font-step-btn filled"
+                        data-level="4"></button>
+                    <button class="font-step-btn" data-level="5"></button><button class="font-step-btn"
+                        data-level="6"></button>
+                    <button class="font-step-btn" data-level="7"></button><button class="font-step-btn"
+                        data-level="8"></button>
+                    <button class="font-step-btn" data-level="9"></button><button class="font-step-btn"
+                        data-level="10"></button>
+                </div>
+                <div class="font-size-actions">
+                    <button class="font-action-btn" id="fontMinus">−</button>
+                    <span class="font-size-value" id="fontSizeValue">100%</span>
+                    <button class="font-action-btn" id="fontPlus">+</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Hero -->
+    <section class="page-hero" aria-labelledby="gallery-heading">
+        <div class="container">
+            <span class="badge animate-fade-in">📸 معرض الصور</span>
+            <h1 id="gallery-heading" class="animate-fade-in animate-delay-1">لحظات سعيدة لا تُنسى</h1>
+            <p class="animate-fade-in animate-delay-2">استمتع بمشاهدة كلابنا السعيدة في أنشطتهم ومغامراتهم اليومية داخل
+                لوفينغ هومز</p>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section" aria-labelledby="gallery-section-heading">
+        <div class="container">
+            <!-- Filter tabs -->
+            <div class="filter-tabs" role="tablist" aria-label="تصفية معرض الصور">
+                <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">🐾 الكل</button>
+                <button class="filter-tab" data-filter="rooms" role="tab" aria-selected="false">🏨 الغرف</button>
+                <button class="filter-tab" data-filter="outdoor" role="tab" aria-selected="false">🌿 في الخارج</button>
+                <button class="filter-tab" data-filter="grooming" role="tab" aria-selected="false">✂️ الحلاقة</button>
+                <button class="filter-tab" data-filter="play" role="tab" aria-selected="false">🎮 اللعب</button>
+                <button class="filter-tab" data-filter="premium" role="tab" aria-selected="false">👑 الحزمة
+                    المميزة</button>
+            </div>
+
+            <div class="gallery-grid" id="galleryGrid" role="list">
+
+                <div class="gallery-item wide reveal" data-cat="rooms" role="listitem">
+                    <img class="gallery-img" src="assets/hero.png" alt="غرفة فندقية مريحة مع كلب سعيد" loading="lazy" />
+                    <div class="gallery-overlay">
+                        <span class="gallery-caption">🛏️ غرفة الإقامة الفاخرة</span>
+                    </div>
+                    <div class="gallery-zoom" aria-hidden="true">🔍</div>
+                    <div class="gallery-tag"><span class="tag tag-orange">غرف</span></div>
+                </div>
+
+                <div class="gallery-item reveal animate-delay-1" data-cat="grooming" role="listitem">
+                    <img class="gallery-img" src="assets/facility_grooming.png" alt="كلب في صالة الحلاقة"
+                        loading="lazy" />
+                    <div class="gallery-overlay">
+                        <span class="gallery-caption">✂️ جلسة تجميل احترافية</span>
+                    </div>
+                    <div class="gallery-zoom" aria-hidden="true">🔍</div>
+                    <div class="gallery-tag"><span class="tag tag-blue">حلاقة</span></div>
+                </div>
+
+                <div class="gallery-item tall reveal" data-cat="outdoor" role="listitem">
+                    <img class="gallery-img" src="assets/facility_outdoor.png" alt="كلاب تلعب في المرعى الخارجي"
+                        loading="lazy" />
+                    <div class="gallery-overlay">
+                        <span class="gallery-caption">🌿 في الهواء الطلق</span>
+                    </div>
+                    <div class="gallery-zoom" aria-hidden="true">🔍</div>
+                    <div class="gallery-tag"><span class="tag tag-green">خارجي</span></div>
+                </div>
+
+                <div class="gallery-item reveal animate-delay-1" data-cat="play" role="listitem">
+                    <img class="gallery-img" src="assets/facility_indoor.png" alt="كلب في منطقة اللعب الداخلية"
+                        loading="lazy" />
+                    <div class="gallery-overlay">
+                        <span class="gallery-caption">🎮 حظيرة اللعب الداخلية</span>
+                    </div>
+                    <div class="gallery-zoom" aria-hidden="true">🔍</div>
+                    <div class="gallery-tag"><span class="tag tag-orange">لعب</span></div>
+                </div>
+
+                <div class="gallery-item reveal animate-delay-2" data-cat="play premium" role="listitem">
+                    <div class="gallery-placeholder" aria-label="كلاب يسبحون">🏊<br><small
+                            style="font-size:1.5rem">🐕</small></div>
+                    <div class="gallery-overlay">
+                        <span class="gallery-caption">🏊 وقت السباحة المميز</span>
+                    </div>
+                    <div class="gallery-zoom" aria-hidden="true">🔍</div>
+                    <div class="gallery-tag"><span class="tag tag-blue">المميزة</span></div>
+                </div>
+
+                <div class="gallery-item reveal" data-cat="outdoor premium" role="listitem">
+                    <div class="gallery-placeholder" aria-label="تمشية في الغابة">🌲<br><small
+                            style="font-size:1.5rem">🐕</small></div>
+                    <div class="gallery-overlay">
+                        <span class="gallery-caption">🌲 التمشية في الغابات</span>
+                    </div>
+                    <div class="gallery-zoom" aria-hidden="true">🔍</div>
+                    <div class="gallery-tag"><span class="tag tag-green">تمشية</span></div>
+                </div>
+
+                <div class="gallery-item reveal animate-delay-1" data-cat="grooming premium" role="listitem">
+                    <img class="gallery-img" src="assets/facility_grooming.png" alt="كلب بعد جلسة التجميل"
+                        loading="lazy" />
+                    <div class="gallery-overlay">
+                        <span class="gallery-caption">✨ نظيف وأنيق دائماً</span>
+                    </div>
+                    <div class="gallery-zoom" aria-hidden="true">🔍</div>
+                    <div class="gallery-tag"><span class="tag tag-orange">منتجع</span></div>
+                </div>
+
+                <div class="gallery-item wide reveal animate-delay-2" data-cat="outdoor" role="listitem">
+                    <img class="gallery-img" src="assets/facility_outdoor.png" alt="كلاب في المرعى الواسع"
+                        loading="lazy" />
+                    <div class="gallery-overlay">
+                        <span class="gallery-caption">🌱 مرعى العشب الخاص</span>
+                    </div>
+                    <div class="gallery-zoom" aria-hidden="true">🔍</div>
+                    <div class="gallery-tag"><span class="tag tag-green">خارجي</span></div>
+                </div>
+
+                <div class="gallery-item wide video-item reveal" data-cat="play premium" role="listitem"
+                    data-video="assets/WhatsApp Video 2026-03-07 at 10.50.05 PM.mp4">
+                    <video class="gallery-img" muted loop playsinline>
+                        <source src="assets/WhatsApp Video 2026-03-07 at 10.50.05 PM.mp4" type="video/mp4">
+                    </video>
+                    <div class="gallery-overlay">
+                        <span class="gallery-caption">🎥 أوقات مرحة لا تُنسى في لوفينغ هومز</span>
+                    </div>
+                    <div class="gallery-zoom" aria-hidden="true">▶️</div>
+                    <div class="gallery-tag"><span class="tag tag-blue">فيديو ممتع</span></div>
+                </div>
+
+                <div class="gallery-item reveal animate-delay-1" data-cat="play" role="listitem">
+                    <div class="gallery-placeholder" aria-label="كلب يحفر في الرمل">⛱️<br><small
+                            style="font-size:1.5rem">🐕</small></div>
+                    <div class="gallery-overlay">
+                        <span class="gallery-caption">⛱️ حفر الرمال الممتع</span>
+                    </div>
+                    <div class="gallery-zoom" aria-hidden="true">🔍</div>
+                    <div class="gallery-tag"><span class="tag tag-orange">لعب</span></div>
+                </div>
+
+                <div class="gallery-item reveal animate-delay-2" data-cat="rooms" role="listitem">
+                    <img class="gallery-img" src="assets/facility_vet.png" alt="الرعاية الصحية في الفندق"
+                        loading="lazy" />
+                    <div class="gallery-overlay">
+                        <span class="gallery-caption">🏥 رعاية صحية متواصلة</span>
+                    </div>
+                    <div class="gallery-zoom" aria-hidden="true">🔍</div>
+                    <div class="gallery-tag"><span class="tag tag-green">صحة</span></div>
+                </div>
+
+                <div class="gallery-item reveal" data-cat="outdoor play" role="listitem">
+                    <div class="gallery-placeholder" aria-label="كلب يركض في مسار الرشاقة">🏃<br><small
+                            style="font-size:1.5rem">🐕</small></div>
+                    <div class="gallery-overlay">
+                        <span class="gallery-caption">🏃 مسار الرشاقة والنشاط</span>
+                    </div>
+                    <div class="gallery-zoom" aria-hidden="true">🔍</div>
+                    <div class="gallery-tag"><span class="tag tag-orange">رشاقة</span></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="highlight-box reveal" style="text-align:center;">
+                <h2>هل ترى كم هم سعداء؟ 🐾</h2>
+                <p style="margin: var(--space-md) 0; color: var(--color-text-muted); font-size: 1.05rem;">
+                    احجز الآن وكن جزءاً من عائلة لوفينغ هومز السعيدة
+                </p>
+                <div
+                    style="display:flex;gap:var(--space-md);justify-content:center;flex-wrap:wrap;margin-top:var(--space-lg);">
+                    <a href="booking.html" class="btn btn-primary">📅 احجز الآن</a>
+                    <a href="services.html" class="btn btn-secondary">✨ تعرف على حزمنا</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة أو الفيديو">
+        <div class="lightbox-inner">
+            <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+            <video class="lightbox-img" id="lightboxVideo" controls
+                style="display:none; max-height:85vh; width:100%; object-fit:contain;">
+                <source id="lightboxVideoSrc" src="" type="video/mp4">
+            </video>
+            <div class="lightbox-caption" id="lightboxCaption"></div>
+            <button class="lightbox-close" id="lightboxClose" aria-label="إغلاق">✕</button>
+            <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="الصورة السابقة">›</button>
+            <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="الصورة التالية">‹</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">🐾 لوفينغ هومز</div>
+                    <p class="footer-desc">فندق كلاب فاخر يوفر رعاية متكاملة وحباً حقيقياً.</p>
+                    <div class="footer-social" aria-label="وسائل التواصل الاجتماعي">
+                        <a href="#" class="social-icon" aria-label="فيسبوك">📘</a>
+                        <a href="#" class="social-icon" aria-label="إنستغرام">📷</a>
+                        <a href="#" class="social-icon" aria-label="واتساب">💬</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h5>الصفحات</h5>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="facilities.html">مرافقنا</a></li>
+                        <li><a href="services.html">خدماتنا</a></li>
+                        <li><a href="gallery.html">معرض الصور</a></li>
+                        <li><a href="about.html">عنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>تواصل معنا</h5>
+                    <ul>
+                        <li><a href="tel:+966501234567">📞 +966 50 123 4567</a></li>
+                        <li><a href="mailto:hello@lovinghomes.com">✉️ hello@lovinghomes.com</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>حزمنا</h5>
+                    <ul>
+                        <li><a href="services.html">الحزمة المميزة</a></li>
+                        <li><a href="services.html">الحزمة الكلاسيكية</a></li>
+                        <li><a href="services.html">الحزمة اليومية</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom"><span>© 2025 لوفينغ هومز 🐾</span></div>
+        </div>
+    </footer>
+
+    <button class="access-btn" id="accessBtn" aria-label="إمكانية الوصول" aria-expanded="false"
+        aria-controls="accessPanel">♿</button>
+    <div class="access-panel" id="accessPanel" role="dialog" aria-label="إمكانية الوصول">
+        <h4>إمكانية الوصول</h4>
+        <div class="access-controls">
+            <button class="access-control-btn" data-action="high-contrast">🎨 تباين عالي</button>
+            <button class="access-control-btn" data-action="large-text">🔤 تكبير النص</button>
+            <button class="access-control-btn" data-action="reduce-motion">🎞️ تقليل الحركة</button>
+            <button class="access-control-btn" data-action="reset">↩️ إعادة ضبط</button>
+        </div>
+    </div>
+    <button class="back-top" id="backTop" aria-label="العودة للأعلى">▲</button>
+
+    <script src="main.js"></script>
+    <script>
+        (function () {
+            // Gallery filter
+            const tabs = document.querySelectorAll('.filter-tab');
+            const items = document.querySelectorAll('.gallery-item');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+                    tab.classList.add('active');
+                    tab.setAttribute('aria-selected', 'true');
+                    const filter = tab.dataset.filter;
+                    items.forEach(item => {
+                        const cats = item.dataset.cat || '';
+                        if (filter === 'all' || cats.split(' ').includes(filter)) {
+                            item.style.display = '';
+                            item.style.opacity = '1';
+                        } else {
+                            item.style.opacity = '0.2';
+                            item.style.pointerEvents = 'none';
+                            setTimeout(() => { item.style.display = ''; }, 0);
+                        }
+                    });
+                    if (filter !== 'all') {
+                        items.forEach(item => {
+                            const cats = item.dataset.cat || '';
+                            if (cats.split(' ').includes(filter)) {
+                                item.style.pointerEvents = '';
+                            }
+                        });
+                    } else {
+                        items.forEach(item => { item.style.pointerEvents = ''; });
+                    }
+                });
+            });
+
+            // Lightbox
+            const lightbox = document.getElementById('lightbox');
+            const lbImg = document.getElementById('lightboxImg');
+            const lbVideo = document.getElementById('lightboxVideo');
+            const lbVideoSrc = document.getElementById('lightboxVideoSrc');
+            const lbCaption = document.getElementById('lightboxCaption');
+            const lbClose = document.getElementById('lightboxClose');
+            const lbPrev = document.getElementById('lightboxPrev');
+            const lbNext = document.getElementById('lightboxNext');
+            let current = 0;
+            const galleryImgs = [];
+
+            document.querySelectorAll('.gallery-item').forEach((item, i) => {
+                const img = item.querySelector('.gallery-img');
+                const caption = item.querySelector('.gallery-caption');
+                const videoData = item.getAttribute('data-video');
+
+                if (videoData) {
+                    galleryImgs.push({ src: '', video: videoData, alt: 'فيديو', caption: caption ? caption.textContent : '' });
+                } else if (img) {
+                    galleryImgs.push({ src: img.src, video: '', alt: img.alt, caption: caption ? caption.textContent : '' });
+                } else {
+                    galleryImgs.push({ src: '', video: '', alt: item.querySelector('[aria-label]')?.getAttribute('aria-label') || '', caption: caption ? caption.textContent : '' });
+                }
+                item.addEventListener('click', () => openLightbox(i));
+                item.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(i); } });
+                item.setAttribute('tabindex', '0');
+                item.setAttribute('role', 'button');
+                item.setAttribute('aria-label', `عرض: ${galleryImgs[i]?.caption || ''}`);
+
+                // Play preview video on hover
+                if (videoData && item.querySelector('video')) {
+                    item.addEventListener('mouseenter', () => item.querySelector('video').play().catch(e => { }));
+                    item.addEventListener('mouseleave', () => item.querySelector('video').pause());
+                }
+            });
+
+            function openLightbox(i) {
+                current = i;
+                const data = galleryImgs[i];
+                if (data.video) {
+                    lbImg.style.display = 'none';
+                    lbVideo.style.display = '';
+                    lbVideoSrc.src = data.video;
+                    lbVideo.load();
+                    lbVideo.play().catch(e => { });
+                } else if (data.src) {
+                    lbVideo.style.display = 'none';
+                    lbVideo.pause();
+                    lbImg.src = data.src;
+                    lbImg.style.display = '';
+                } else {
+                    lbImg.src = '';
+                    lbImg.style.display = 'none';
+                    lbVideo.style.display = 'none';
+                    lbVideo.pause();
+                }
+                if (data.alt && !data.video) lbImg.alt = data.alt;
+                lbCaption.textContent = data.caption;
+                lightbox.classList.add('open');
+                lbClose.focus();
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                document.body.style.overflow = '';
+                if (lbVideo) lbVideo.pause();
+            }
+            lbClose.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+            lbPrev.addEventListener('click', () => { current = (current - 1 + galleryImgs.length) % galleryImgs.length; openLightbox(current); });
+            lbNext.addEventListener('click', () => { current = (current + 1) % galleryImgs.length; openLightbox(current); });
+            document.addEventListener('keydown', e => {
+                if (!lightbox.classList.contains('open')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowRight') lbPrev.click();
+                if (e.key === 'ArrowLeft') lbNext.click();
+            });
+        })();
+    </script>
+</body>
+
+</html>

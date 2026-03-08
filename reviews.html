@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آراء عملائنا — لوفينغ هومز</title>
+  <meta name="description" content="اقرأ آراء وتجارب عملائنا السعداء مع فندق كلاب لوفينغ هومز في هونج كونج." />
+  <link rel="stylesheet" href="main.css" />
+  <style>
+    /* ---- Page Hero ---- */
+    .page-hero {
+      padding-top: calc(var(--nav-height) + var(--space-2xl));
+      padding-bottom: var(--space-2xl);
+      background: linear-gradient(135deg, #FEF0DF 0%, #FDF8F3 60%, #EEF7F0 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: '⭐';
+      position: absolute;
+      font-size: 14rem;
+      opacity: 0.04;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .page-hero .badge {
+      display: inline-block;
+      background: var(--color-accent);
+      color: var(--color-primary-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: var(--radius-full);
+      margin-bottom: var(--space-md);
+    }
+
+    .page-hero h1 {
+      margin-bottom: var(--space-sm);
+    }
+
+    .page-hero p {
+      max-width: 560px;
+      margin: 0 auto var(--space-xl);
+      font-size: 1.05rem;
+    }
+
+    /* --- Rating Summary ---- */
+    .rating-summary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xl);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-2xl);
+    }
+
+    .overall-score {
+      text-align: center;
+    }
+
+    .score-big {
+      font-family: var(--font-heading);
+      font-size: 5rem;
+      font-weight: 700;
+      color: var(--color-primary-dark);
+      line-height: 1;
+    }
+
+    .score-stars {
+      font-size: 1.6rem;
+      color: #FFC107;
+      margin: 4px 0;
+      letter-spacing: 3px;
+    }
+
+    .score-count {
+      font-size: 0.88rem;
+      color: var(--color-text-muted);
+    }
+
+    .rating-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 200px;
+    }
+
+    .rating-bar-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+    }
+
+    .rating-bar-row .bar-track {
+      flex: 1;
+      height: 8px;
+      background: var(--color-border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .rating-bar-row .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--color-primary), var(--color-primary-dark));
+      border-radius: 4px;
+    }
+
+    /* ---- Reviews Grid ---- */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .review-card {
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition);
+    }
+
+    .review-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+
+    .reviewer-info {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .reviewer-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-accent-dark), var(--color-primary-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+      border: 3px solid var(--color-border);
+    }
+
+    .reviewer-name {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      color: var(--color-primary-dark);
+      margin-bottom: 2px;
+    }
+
+    .reviewer-date {
+      font-size: 0.78rem;
+      color: var(--color-text-light);
+    }
+
+    .review-stars {
+      font-size: 1rem;
+      color: #FFC107;
+      margin-bottom: var(--space-md);
+      letter-spacing: 2px;
+    }
+
+    .review-text {
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: var(--color-text-muted);
+      position: relative;
+    }
+
+    .review-text::before {
+      content: '"';
+      font-family: var(--font-heading);
+      font-size: 3rem;
+      color: var(--color-primary-light);
+      line-height: 0.6;
+      position: absolute;
+      top: -8px;
+      right: -4px;
+      opacity: 0.5;
+    }
+
+    .review-tag {
+      display: inline-block;
+      margin-top: var(--space-md);
+      padding: 4px 12px;
+      background: var(--color-accent);
+      color: var(--color-primary-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: var(--radius-full);
+    }
+
+    /* ---- CTA Section ---- */
+    .reviews-cta {
+      text-align: center;
+      padding: var(--space-2xl);
+      background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+      border-radius: var(--radius-xl);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reviews-cta::after {
+      content: '⭐⭐⭐';
+      position: absolute;
+      font-size: 5rem;
+      opacity: 0.07;
+      right: 60px;
+      bottom: -10px;
+      letter-spacing: 10px;
+    }
+
+    .reviews-cta h2 {
+      color: white;
+      margin-bottom: var(--space-sm);
+    }
+
+    .reviews-cta p {
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: var(--space-xl);
+    }
+
+    @media (max-width: 768px) {
+      .rating-summary {
+        flex-direction: column;
+        gap: var(--space-lg);
+      }
+
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar" role="navigation" aria-label="القائمة الرئيسية">
+    <div class="container">
+      <a href="index.html" class="nav-logo" aria-label="لوفينغ هومز - الصفحة الرئيسية">
+        <span class="paw" aria-hidden="true">🐾</span>
+        لوفينغ هومز
+      </a>
+      <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="navMenu" aria-label="فتح القائمة">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="navMenu" role="menubar">
+        <li role="none"><a href="index.html" class="nav-link" role="menuitem" data-i18n="nav-home">الرئيسية</a></li>
+        <li role="none"><a href="facilities.html" class="nav-link" role="menuitem"
+            data-i18n="nav-facilities">مرافقنا</a></li>
+        <li role="none"><a href="services.html" class="nav-link" role="menuitem" data-i18n="nav-services">خدماتنا</a>
+        </li>
+        <li role="none"><a href="gallery.html" class="nav-link" role="menuitem" data-i18n="nav-gallery">معرض الصور</a>
+        </li>
+        <li role="none"><a href="about.html" class="nav-link" role="menuitem" data-i18n="nav-about">عنا</a></li>
+        <li role="none"><a href="reviews.html" class="nav-link active" role="menuitem" data-i18n="nav-reviews">آراء
+            عملائنا</a></li>
+        <li role="none"><a href="rating.html" class="nav-link" role="menuitem" data-i18n="nav-rating">تقييم الموقع</a>
+        </li>
+        <li role="none"><a href="booking.html" class="nav-link nav-cta" role="menuitem" data-i18n="nav-book">احجز الآن
+            🐶</a></li>
+      </ul>
+      <button class="settings-btn" id="settingsBtn" aria-label="الإعدادات" aria-expanded="false"
+        aria-controls="settingsPanel">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path
+            d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.92c.04-.34.07-.69.07-1.08s-.03-.74-.07-1.08l2.32-1.82c.21-.16.27-.46.13-.7l-2.2-3.82c-.13-.24-.42-.32-.66-.24l-2.74 1.1c-.57-.44-1.18-.79-1.85-1.05l-.41-2.92c-.05-.26-.27-.46-.55-.46H9.79c-.27 0-.5.2-.54.46l-.41 2.92c-.67.26-1.28.61-1.85 1.05l-2.74-1.1c-.24-.08-.53 0-.66.24l-2.2 3.82c-.14.24-.08.54.13.7l2.32 1.82c-.04.34-.07.69-.07 1.08s.03.74.07 1.08L2.52 14.4c-.21.16-.27.46-.13.7l2.2 3.82c.13.24.42.32.66.24l2.74-1.1c.57.44 1.18.79 1.85 1.05l.41 2.92c.04.26.27.46.54.46h4.41c.27 0 .5-.2.54-.46l.41-2.92c.67-.26 1.28-.61 1.85-1.05l2.74 1.1c.24.08.53 0 .66-.24l2.2-3.82c.14-.24.08-.54-.13-.7l-2.32-1.82z" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Settings Panel -->
+  <div class="settings-panel" id="settingsPanel" role="dialog" aria-label="الإعدادات" aria-modal="false">
+    <div class="settings-panel-header">
+      <h4 data-i18n="settings-title">الإعدادات</h4>
+      <button class="settings-close" id="settingsClose" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="settings-section">
+      <div class="toggle-row" id="darkModeToggle" role="button" aria-pressed="false" tabindex="0">
+        <span class="toggle-row-label" data-i18n="dark-mode-label">🌙 الوضع الليلي</span>
+        <div class="toggle-switch" aria-hidden="true">
+          <div class="toggle-track"></div>
+          <div class="toggle-thumb"></div>
+        </div>
+      </div>
+    </div>
+    <div class="settings-section">
+      <span class="settings-label" data-i18n="lang-label">اللغة</span>
+      <div class="lang-selector">
+        <button class="lang-btn active" data-lang="ar" aria-label="العربية">🇸🇦 العربية</button>
+        <button class="lang-btn" data-lang="en" aria-label="English">🇬🇧 English</button>
+      </div>
+    </div>
+    <div class="settings-section">
+      <span class="settings-label" data-i18n="font-label">حجم الخط</span>
+      <div class="font-slider-container">
+        <div class="font-slider-labels">
+          <span data-i18n="font-small">صغير</span>
+          <span data-i18n="font-large">كبير</span>
+        </div>
+        <div class="font-size-steps" role="group" aria-label="مستوى حجم الخط">
+          <button class="font-step-btn" data-level="1" aria-label="مستوى 1"></button>
+          <button class="font-step-btn" data-level="2" aria-label="مستوى 2"></button>
+          <button class="font-step-btn" data-level="3" aria-label="مستوى 3"></button>
+          <button class="font-step-btn filled" data-level="4" aria-label="مستوى 4"></button>
+          <button class="font-step-btn" data-level="5" aria-label="مستوى 5"></button>
+          <button class="font-step-btn" data-level="6" aria-label="مستوى 6"></button>
+          <button class="font-step-btn" data-level="7" aria-label="مستوى 7"></button>
+          <button class="font-step-btn" data-level="8" aria-label="مستوى 8"></button>
+          <button class="font-step-btn" data-level="9" aria-label="مستوى 9"></button>
+          <button class="font-step-btn" data-level="10" aria-label="مستوى 10"></button>
+        </div>
+        <div class="font-size-actions">
+          <button class="font-action-btn" id="fontMinus" aria-label="تصغير الخط">−</button>
+          <span class="font-size-value" id="fontSizeValue">100%</span>
+          <button class="font-action-btn" id="fontPlus" aria-label="تكبير الخط">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="container">
+      <span class="badge animate-fade-in" data-i18n="reviews-badge">آراء عملائنا</span>
+      <h1 class="animate-fade-in animate-delay-1" data-i18n="reviews-title">ماذا يقول عملاؤنا؟</h1>
+      <p class="animate-fade-in animate-delay-2" data-i18n="reviews-desc">نفخر بثقة مئات العائلات بنا. إليك بعض آراء
+        أصحاب الكلاب الذين اختاروا لوفينغ هومز ملاذاً لأحبائهم.</p>
+
+      <!-- Overall Rating Summary -->
+      <div class="rating-summary animate-fade-in animate-delay-3">
+        <div class="overall-score">
+          <div class="score-big">4.9</div>
+          <div class="score-stars">⭐⭐⭐⭐⭐</div>
+          <div class="score-count" data-i18n="reviews-count">بناءً على 180+ تقييم</div>
+        </div>
+        <div class="rating-bars">
+          <div class="rating-bar-row">
+            <span>5 ⭐</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:88%"></div>
+            </div>
+            <span>88%</span>
+          </div>
+          <div class="rating-bar-row">
+            <span>4 ⭐</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:9%"></div>
+            </div>
+            <span>9%</span>
+          </div>
+          <div class="rating-bar-row">
+            <span>3 ⭐</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:2%"></div>
+            </div>
+            <span>2%</span>
+          </div>
+          <div class="rating-bar-row">
+            <span>2 ⭐</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:1%"></div>
+            </div>
+            <span>1%</span>
+          </div>
+          <div class="rating-bar-row">
+            <span>1 ⭐</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:0%"></div>
+            </div>
+            <span>0%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reviews Section -->
+  <section class="section" aria-labelledby="reviews-grid-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 id="reviews-grid-heading" data-i18n="reviews-grid-title">تجارب عملائنا</h2>
+        <p data-i18n="reviews-grid-desc">كل تقييم يحكي قصة محبة حقيقية بين كلب وفريقنا</p>
+      </div>
+
+      <div class="reviews-grid">
+
+        <div class="review-card reveal">
+          <div class="reviewer-info">
+            <div class="reviewer-avatar">👨</div>
+            <div>
+              <div class="reviewer-name" data-i18n="r1-name">أحمد عبد الله</div>
+              <div class="reviewer-date" data-i18n="r1-date">يناير 2025</div>
+            </div>
+          </div>
+          <div class="review-stars">⭐⭐⭐⭐⭐</div>
+          <p class="review-text" data-i18n="r1-text">أفضل فندق للكلاب تعاملت معه! كلبي "بيسو" عاد سعيداً ونظيفاً جداً.
+            خدمة التحديثات اليومية بالصور رائعة وتجعلك مطمئناً تماماً وأنت في رحلتك.</p>
+          <span class="review-tag" data-i18n="r1-tag">حزمة مميزة</span>
+        </div>
+
+        <div class="review-card reveal animate-delay-1">
+          <div class="reviewer-info">
+            <div class="reviewer-avatar">👩</div>
+            <div>
+              <div class="reviewer-name" data-i18n="r2-name">سارة خالد</div>
+              <div class="reviewer-date" data-i18n="r2-date">فبراير 2025</div>
+            </div>
+          </div>
+          <div class="review-stars">⭐⭐⭐⭐⭐</div>
+          <p class="review-text" data-i18n="r2-text">الرعاية الطبية والمرافق ممتازة. أحببت وجود مساحات خارجية كبيرة
+            للركض واللعب. الطاقم الطبي متخصص واهتم بكلبتي "لولو" كأنها ابنتهم!</p>
+          <span class="review-tag" data-i18n="r2-tag">حزمة كلاسيكية</span>
+        </div>
+
+        <div class="review-card reveal animate-delay-2">
+          <div class="reviewer-info">
+            <div class="reviewer-avatar">👨</div>
+            <div>
+              <div class="reviewer-name" data-i18n="r3-name">محمد سعيد</div>
+              <div class="reviewer-date" data-i18n="r3-date">مارس 2025</div>
+            </div>
+          </div>
+          <div class="review-stars">⭐⭐⭐⭐</div>
+          <p class="review-text" data-i18n="r3-text">خدمة احترافية جداً، والكلاب تحظى باهتمام حقيقي وحب. الطاقم ودود
+            للغاية ويجيبون على جميع الاستفسارات بسرعة وصبر.</p>
+          <span class="review-tag" data-i18n="r3-tag">حزمة يومية</span>
+        </div>
+
+        <div class="review-card reveal">
+          <div class="reviewer-info">
+            <div class="reviewer-avatar">👩</div>
+            <div>
+              <div class="reviewer-name" data-i18n="r4-name">فاطمة العلي</div>
+              <div class="reviewer-date" data-i18n="r4-date">يناير 2025</div>
+            </div>
+          </div>
+          <div class="review-stars">⭐⭐⭐⭐⭐</div>
+          <p class="review-text" data-i18n="r4-text">أنصح به بشدة! كلبي "ماكس" دائماً يكون متحمساً عند الوصول إلى لوفينغ
+            هومز. الغرف نظيفة جداً والطعام المقدم طازج وعالي الجودة.</p>
+          <span class="review-tag" data-i18n="r4-tag">حزمة مميزة</span>
+        </div>
+
+        <div class="review-card reveal animate-delay-1">
+          <div class="reviewer-info">
+            <div class="reviewer-avatar">👨</div>
+            <div>
+              <div class="reviewer-name" data-i18n="r5-name">خالد الرشيد</div>
+              <div class="reviewer-date" data-i18n="r5-date">فبراير 2025</div>
+            </div>
+          </div>
+          <div class="review-stars">⭐⭐⭐⭐⭐</div>
+          <p class="review-text" data-i18n="r5-text">تجربة رائعة من البداية للنهاية. الحجز سهل، الاستقبال دافئ،
+            والاهتمام بكلبي فاق توقعاتي. سأعود دائماً ولن أبحث عن بديل!</p>
+          <span class="review-tag" data-i18n="r5-tag">حزمة كلاسيكية</span>
+        </div>
+
+        <div class="review-card reveal animate-delay-2">
+          <div class="reviewer-info">
+            <div class="reviewer-avatar">👩</div>
+            <div>
+              <div class="reviewer-name" data-i18n="r6-name">نورة السالم</div>
+              <div class="reviewer-date" data-i18n="r6-date">مارس 2025</div>
+            </div>
+          </div>
+          <div class="review-stars">⭐⭐⭐⭐⭐</div>
+          <p class="review-text" data-i18n="r6-text">ما أجمله من مكان! الأسعار معقولة مقارنة بجودة الخدمة الاستثنائية.
+            كلبتي "كوكي" عادت وهي في أفضل حالاتها وأكثر نشاطاً.</p>
+          <span class="review-tag" data-i18n="r6-tag">حزمة مميزة</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="section">
+    <div class="container">
+      <div class="reviews-cta reveal">
+        <h2 data-i18n="reviews-cta-title">أضف تقييمك وساعدنا على التحسين! 🌟</h2>
+        <p data-i18n="reviews-cta-desc">تجربتك تهمنا وتساعد الأسر الأخرى في اختيار الأفضل لكلابهم</p>
+        <a href="rating.html" class="btn btn-white" data-i18n="reviews-cta-btn">أضف تقييمك الآن</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">🐾 لوفينغ هومز</div>
+          <p class="footer-desc" data-i18n="footer-desc">فندق كلاب فاخر يوفر رعاية متكاملة وحباً حقيقياً لأصدقائك
+            الأوفياء. لأن كلبك يستحق الأفضل دائماً.</p>
+          <div class="footer-social" aria-label="وسائل التواصل الاجتماعي">
+            <a href="#" class="social-icon" aria-label="فيسبوك">📘</a>
+            <a href="#" class="social-icon" aria-label="إنستغرام">📷</a>
+            <a href="#" class="social-icon" aria-label="تويتر">🐦</a>
+            <a href="#" class="social-icon" aria-label="واتساب">💬</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5 data-i18n="footer-pages">الصفحات</h5>
+          <ul>
+            <li><a href="index.html" data-i18n="nav-home">الرئيسية</a></li>
+            <li><a href="facilities.html" data-i18n="nav-facilities">مرافقنا</a></li>
+            <li><a href="services.html" data-i18n="nav-services">خدماتنا</a></li>
+            <li><a href="gallery.html" data-i18n="nav-gallery">معرض الصور</a></li>
+            <li><a href="about.html" data-i18n="nav-about">عنا</a></li>
+            <li><a href="reviews.html" data-i18n="nav-reviews">آراء عملائنا</a></li>
+            <li><a href="rating.html" data-i18n="nav-rating">تقييم الموقع</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5 data-i18n="footer-services">خدماتنا</h5>
+          <ul>
+            <li><a href="services.html" data-i18n="footer-prem">الحزمة المميزة</a></li>
+            <li><a href="services.html" data-i18n="footer-classic">الحزمة الكلاسيكية</a></li>
+            <li><a href="services.html" data-i18n="footer-daily">الحزمة اليومية</a></li>
+            <li><a href="facilities.html" data-i18n="footer-fac">المرافق</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5 data-i18n="footer-contact">تواصل معنا</h5>
+          <ul>
+            <li><a href="tel:+85221234567">📞 +852 2123 4567</a></li>
+            <li><a href="mailto:hello@lovinghomes.com">✉️ hello@lovinghomes.com</a></li>
+            <li><a href="booking.html">📍 Wan Chai، هونج كونج</a></li>
+            <li><a href="booking.html" data-i18n="nav-book">📅 احجز الآن</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="footer-copy">© 2025 لوفينغ هومز — جميع الحقوق محفوظة 🐾</span>
+        <span data-i18n="footer-made">صُنع بـ ❤️ لأصدقائنا ذوي الأربع أرجل</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessibility Button -->
+  <button class="access-btn" id="accessBtn" aria-label="قائمة إمكانية الوصول" aria-expanded="false"
+    aria-controls="accessPanel">♿</button>
+  <div class="access-panel" id="accessPanel" role="dialog" aria-label="إمكانية الوصول">
+    <h4>إمكانية الوصول</h4>
+    <div class="access-controls">
+      <button class="access-control-btn" data-action="high-contrast" aria-pressed="false">🎨 تباين عالي</button>
+      <button class="access-control-btn" data-action="large-text" aria-pressed="false">🔤 تكبير النص</button>
+      <button class="access-control-btn" data-action="reduce-motion" aria-pressed="false">🎞️ تقليل الحركة</button>
+      <button class="access-control-btn" data-action="reset">↩️ إعادة ضبط</button>
+    </div>
+  </div>
+
+  <!-- Back to top -->
+  <button class="back-top" id="backTop" aria-label="العودة للأعلى">▲</button>
+
+  <script src="main.js"></script>
+</body>
+
+</html>

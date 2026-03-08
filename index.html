@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوفينغ هومز — فندق الكلاب الفاخر</title>
+  <meta name="description"
+    content="لوفينغ هومز: فندق كلاب فاخر يوفر رعاية متكاملة لكلبك في بيئة دافئة وآمنة مع خدمات على مدار الساعة." />
+  <link rel="stylesheet" href="main.css" />
+  <style>
+    /* ---- Hero ---- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: var(--nav-height);
+      background: linear-gradient(135deg, #FEF0DF 0%, #FDF8F3 60%, #EEF7F0 100%);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201, 125, 78, 0.12) 0%, transparent 70%);
+      top: -200px;
+      right: -200px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: var(--space-2xl);
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-content {
+      padding: var(--space-2xl) 0;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--color-accent);
+      color: var(--color-primary-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      border-radius: var(--radius-full);
+      margin-bottom: var(--space-lg);
+      width: fit-content;
+    }
+
+    .hero-title {
+      margin-bottom: var(--space-lg);
+      letter-spacing: -0.5px;
+    }
+
+    .hero-title span {
+      color: var(--color-primary);
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      margin-bottom: var(--space-xl);
+      color: var(--color-text-muted);
+      max-width: 480px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: var(--space-xl);
+      margin-top: var(--space-xl);
+      padding-top: var(--space-xl);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--color-primary-dark);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      margin-top: 4px;
+    }
+
+    .hero-image {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-img-container {
+      width: 480px;
+      height: 520px;
+      border-radius: 60% 40% 55% 45% / 50% 45% 55% 50%;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 6px solid white;
+      position: relative;
+    }
+
+    .hero-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-float-1,
+    .hero-float-2 {
+      position: absolute;
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 14px 20px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--color-text);
+      animation: float 3.5s ease-in-out infinite;
+    }
+
+    .hero-float-1 {
+      top: 20%;
+      right: -20px;
+      animation-delay: 0s;
+    }
+
+    .hero-float-2 {
+      bottom: 20%;
+      left: -20px;
+      animation-delay: 1.5s;
+    }
+
+    .hero-float-1 span,
+    .hero-float-2 span {
+      font-size: 1.5rem;
+    }
+
+    /* ---- Features strip ---- */
+    .features-strip {
+      background: white;
+      box-shadow: var(--shadow-sm);
+      padding: var(--space-lg) 0;
+      border-radius: 0;
+    }
+
+    .features-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: var(--space-lg);
+      flex-wrap: wrap;
+    }
+
+    .feat-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+    }
+
+    .feat-item .feat-icon {
+      font-size: 1.4rem;
+    }
+
+    /* ---- About snippet ---- */
+    .about-snippet {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-2xl);
+      align-items: center;
+    }
+
+    .about-snippet-img {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      height: 440px;
+    }
+
+    .about-snippet-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ---- Quick links grid ---- */
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .quick-card {
+      display: block;
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl) var(--space-lg);
+      text-align: center;
+      transition: all var(--transition);
+      text-decoration: none;
+    }
+
+    .quick-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-md);
+      background: white;
+    }
+
+    .quick-card .qc-icon {
+      font-size: 2.4rem;
+      margin-bottom: var(--space-md);
+      display: block;
+    }
+
+    .quick-card h4 {
+      color: var(--color-primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .quick-card p {
+      font-size: 0.88rem;
+      color: var(--color-text-muted);
+    }
+
+    /* ---- CTA banner ---- */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+      border-radius: var(--radius-xl);
+      padding: var(--space-2xl) var(--space-xl);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xl);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner::after {
+      content: '🐾🐾🐾';
+      position: absolute;
+      font-size: 5rem;
+      opacity: 0.07;
+      right: 80px;
+      bottom: -10px;
+      letter-spacing: 20px;
+    }
+
+    .cta-banner h2 {
+      color: white;
+      margin-bottom: var(--space-sm);
+    }
+
+    .cta-banner p {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .cta-banner .btn-white {
+      background: white;
+      color: var(--color-primary-dark);
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .cta-banner .btn-white:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Paw bg decoration */
+    .paw-bg {
+      font-size: 8rem;
+      opacity: 0.04;
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-image {
+        display: none;
+      }
+
+      .hero-desc,
+      .hero-actions {
+        margin-inline: auto;
+        justify-content: center;
+      }
+
+      .hero-stats {
+        justify-content: center;
+      }
+
+      .about-snippet {
+        grid-template-columns: 1fr;
+      }
+
+      .about-snippet-img {
+        height: 280px;
+      }
+
+      .quick-links {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cta-banner {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .quick-links {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar" role="navigation" aria-label="القائمة الرئيسية">
+    <div class="container">
+      <a href="index.html" class="nav-logo" aria-label="لوفينغ هومز - الصفحة الرئيسية">
+        <span class="paw" aria-hidden="true">🐾</span>
+        لوفينغ هومز
+      </a>
+      <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="navMenu" aria-label="فتح القائمة">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="navMenu" role="menubar">
+        <li role="none"><a href="index.html" class="nav-link active" role="menuitem" data-i18n="nav-home">الرئيسية</a></li>
+        <li role="none"><a href="facilities.html" class="nav-link" role="menuitem" data-i18n="nav-facilities">مرافقنا</a></li>
+        <li role="none"><a href="services.html" class="nav-link" role="menuitem" data-i18n="nav-services">خدماتنا</a></li>
+        <li role="none"><a href="gallery.html" class="nav-link" role="menuitem" data-i18n="nav-gallery">معرض الصور</a></li>
+        <li role="none"><a href="about.html" class="nav-link" role="menuitem" data-i18n="nav-about">عنا</a></li>
+        <li role="none"><a href="reviews.html" class="nav-link" role="menuitem" data-i18n="nav-reviews">آراء عملائنا</a></li>
+        <li role="none"><a href="rating.html" class="nav-link" role="menuitem" data-i18n="nav-rating">تقييم الموقع</a></li>
+        <li role="none"><a href="booking.html" class="nav-link nav-cta" role="menuitem" data-i18n="nav-book">احجز الآن 🐶</a></li>
+      </ul>
+      <!-- Settings Button -->
+      <button class="settings-btn" id="settingsBtn" aria-label="الإعدادات" aria-expanded="false"
+        aria-controls="settingsPanel">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path
+            d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.92c.04-.34.07-.69.07-1.08s-.03-.74-.07-1.08l2.32-1.82c.21-.16.27-.46.13-.7l-2.2-3.82c-.13-.24-.42-.32-.66-.24l-2.74 1.1c-.57-.44-1.18-.79-1.85-1.05l-.41-2.92c-.05-.26-.27-.46-.55-.46H9.79c-.27 0-.5.2-.54.46l-.41 2.92c-.67.26-1.28.61-1.85 1.05l-2.74-1.1c-.24-.08-.53 0-.66.24l-2.2 3.82c-.14.24-.08.54.13.7l2.32 1.82c-.04.34-.07.69-.07 1.08s.03.74.07 1.08L2.52 14.4c-.21.16-.27.46-.13.7l2.2 3.82c.13.24.42.32.66.24l2.74-1.1c.57.44 1.18.79 1.85 1.05l.41 2.92c.04.26.27.46.54.46h4.41c.27 0 .5-.2.54-.46l.41-2.92c.67-.26 1.28-.61 1.85-1.05l2.74 1.1c.24.08.53 0 .66-.24l2.2-3.82c.14-.24.08-.54-.13-.7l-2.32-1.82z" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Settings Panel -->
+  <div class="settings-panel" id="settingsPanel" role="dialog" aria-label="الإعدادات" aria-modal="false">
+    <div class="settings-panel-header">
+      <h4 data-i18n="settings-title">الإعدادات</h4>
+      <button class="settings-close" id="settingsClose" aria-label="إغلاق">✕</button>
+    </div>
+
+    <!-- Dark Mode -->
+    <div class="settings-section">
+      <div class="toggle-row" id="darkModeToggle" role="button" aria-pressed="false" tabindex="0">
+        <span class="toggle-row-label" data-i18n="dark-mode-label">🌙 الوضع الليلي</span>
+        <div class="toggle-switch" aria-hidden="true">
+          <div class="toggle-track"></div>
+          <div class="toggle-thumb"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Language -->
+    <div class="settings-section">
+      <span class="settings-label" data-i18n="lang-label">اللغة</span>
+      <div class="lang-selector">
+        <button class="lang-btn active" data-lang="ar" aria-label="العربية">🇸🇦 العربية</button>
+        <button class="lang-btn" data-lang="en" aria-label="English">🇬🇧 English</button>
+      </div>
+    </div>
+
+    <!-- Font Size -->
+    <div class="settings-section">
+      <span class="settings-label" data-i18n="font-label">حجم الخط</span>
+      <div class="font-slider-container">
+        <div class="font-slider-labels">
+          <span data-i18n="font-small">صغير</span>
+          <span data-i18n="font-large">كبير</span>
+        </div>
+        <div class="font-size-steps" role="group" aria-label="مستوى حجم الخط">
+          <button class="font-step-btn" data-level="1" aria-label="مستوى 1"></button>
+          <button class="font-step-btn" data-level="2" aria-label="مستوى 2"></button>
+          <button class="font-step-btn" data-level="3" aria-label="مستوى 3"></button>
+          <button class="font-step-btn filled" data-level="4" aria-label="مستوى 4"></button>
+          <button class="font-step-btn" data-level="5" aria-label="مستوى 5"></button>
+          <button class="font-step-btn" data-level="6" aria-label="مستوى 6"></button>
+          <button class="font-step-btn" data-level="7" aria-label="مستوى 7"></button>
+          <button class="font-step-btn" data-level="8" aria-label="مستوى 8"></button>
+          <button class="font-step-btn" data-level="9" aria-label="مستوى 9"></button>
+          <button class="font-step-btn" data-level="10" aria-label="مستوى 10"></button>
+        </div>
+        <div class="font-size-actions">
+          <button class="font-action-btn" id="fontMinus" aria-label="تصغير الخط">−</button>
+          <span class="font-size-value" id="fontSizeValue">100%</span>
+          <button class="font-action-btn" id="fontPlus" aria-label="تكبير الخط">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="hero-badge animate-fade-in" aria-label="فندق كلاب فاخر">
+            <span aria-hidden="true">🏆</span>
+            <span data-i18n="hero-badge">#1 فندق كلاب في هونج كونج</span>
+          </div>
+          <h1 class="hero-title animate-fade-in animate-delay-1" id="hero-heading" data-i18n="hero-title">
+            بيتك الثاني <span>الدافئ والآمن</span> لكلبك المحبوب
+          </h1>
+          <p class="hero-desc animate-fade-in animate-delay-2" data-i18n="hero-desc">
+            في لوفينغ هومز، نوفر لكلبك إقامة فاخرة مليئة بالمحبة والرعاية الاحترافية.
+            خدمات بيطرية على مدار الساعة، أنشطة ترفيهية متنوعة، وراحة تامة لأصحابهم.
+          </p>
+          <div class="hero-actions animate-fade-in animate-delay-3">
+            <a href="booking.html" class="btn btn-primary" data-i18n="hero-btn1">
+              📅 احجز الآن
+            </a>
+            <a href="services.html" class="btn btn-secondary" data-i18n="hero-btn2">
+              ✨ تعرف على خدماتنا
+            </a>
+          </div>
+          <div class="hero-stats animate-fade-in animate-delay-4">
+            <div class="stat">
+              <div class="stat-number" data-count="500" data-suffix="+">0+</div>
+              <div class="stat-label" data-i18n="stat-label1">كلب سعيد</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number" data-count="5">0</div>
+              <div class="stat-label" data-i18n="stat-label2">سنوات خبرة</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number" data-count="24" data-suffix="/7">0/7</div>
+              <div class="stat-label" data-i18n="stat-label3">رعاية متواصلة</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-image" aria-hidden="true">
+          <div class="hero-img-container float-anim">
+            <img src="assets/hero.png" alt="كلب سعيد في غرفة فندقية دافئة" loading="eager" />
+          </div>
+          <div class="hero-float-1" data-i18n="hero-float1">⭐ تقييم 4.9 من العملاء</div>
+          <div class="hero-float-2" data-i18n="hero-float2">🐕 متاح الآن!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Strip -->
+  <div class="features-strip" role="region" aria-label="المميزات">
+    <div class="container">
+      <div class="features-strip-inner">
+        <div class="feat-item" data-i18n="feat1"><span class="feat-icon" aria-hidden="true">🏥</span> رعاية بيطرية 24/7
+        </div>
+        <div class="feat-item" data-i18n="feat2"><span class="feat-icon" aria-hidden="true">🛁</span> صالة حلاقة ومنتجع
+        </div>
+        <div class="feat-item" data-i18n="feat3"><span class="feat-icon" aria-hidden="true">🌿</span> مراعي خارجية آمنة
+        </div>
+        <div class="feat-item" data-i18n="feat4"><span class="feat-icon" aria-hidden="true">📸</span> تحديثات يومية
+          بالصور</div>
+        <div class="feat-item" data-i18n="feat5"><span class="feat-icon" aria-hidden="true">🌡️</span> تدفئة/تبريد تحت
+          الأرضية</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Snippet -->
+  <section class="section" aria-labelledby="about-heading">
+    <div class="container">
+      <div class="about-snippet">
+        <div class="about-snippet-img reveal-left">
+          <img src="assets/team.png" alt="فريق عمل لوفينغ هومز مع الكلاب" loading="lazy" />
+        </div>
+        <div class="reveal-right">
+          <div class="section-header" style="text-align:right; margin-bottom: var(--space-lg);">
+            <span class="badge" data-i18n="about-badge">من نحن</span>
+            <h2 id="about-heading" data-i18n="about-title">فندق كلاب بنكهة العائلة الدافئة</h2>
+          </div>
+          <p style="margin-bottom: var(--space-md);" data-i18n="about-p1">
+            منذ تأسيسنا عام 2019، جعلنا من <strong>لوفينغ هومز</strong> ملاذاً حقيقياً للكلاب وأصحابها.
+            لأننا نفهم أن كلبك هو فرد من العائلة، نضمن له إقامة آمنة ومليئة بالحب والنشاط.
+          </p>
+          <p style="margin-bottom: var(--space-xl);" data-i18n="about-p2">
+            فريقنا المتخصص من أطباء البيطرة ومدربي الحيوانات الأليفة يعمل على مدار الساعة لتوفير
+            أعلى مستويات الرعاية في بيئة مريحة تشبه البيت.
+          </p>
+          <div style="display:flex; gap:var(--space-md); flex-wrap:wrap;">
+            <a href="about.html" class="btn btn-primary btn-sm" data-i18n="about-btn1">اعرف أكثر عنا</a>
+            <a href="booking.html" class="btn btn-secondary btn-sm" data-i18n="about-btn2">تواصل معنا</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Links -->
+  <section class="section section-alt" aria-labelledby="nav-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="badge" data-i18n="explore-badge">استكشف معنا</span>
+        <h2 id="nav-heading" data-i18n="explore-title">كل ما تحتاجه في مكان واحد</h2>
+        <p data-i18n="explore-desc">اكتشف كل ما نقدمه لكلبك من خدمات ومرافق عالمية المستوى</p>
+      </div>
+      <nav class="quick-links" aria-label="روابط سريعة للصفحات">
+        <a href="facilities.html" class="quick-card reveal">
+          <span class="qc-icon" aria-hidden="true">🏨</span>
+          <h4 data-i18n="qc1-title">مرافقنا</h4>
+          <p data-i18n="qc1-desc">غرف مجهزة، صالة حلاقة، مراعي خارجية، وأكثر</p>
+        </a>
+        <a href="services.html" class="quick-card reveal animate-delay-1">
+          <span class="qc-icon" aria-hidden="true">⭐</span>
+          <h4 data-i18n="qc2-title">حزمنا وخدماتنا</h4>
+          <p data-i18n="qc2-desc">حزمة مميزة، كلاسيكية، أو يومية — خيارات تناسب الجميع</p>
+        </a>
+        <a href="gallery.html" class="quick-card reveal animate-delay-2">
+          <span class="qc-icon" aria-hidden="true">📸</span>
+          <h4 data-i18n="qc3-title">معرض الصور</h4>
+          <p data-i18n="qc3-desc">شاهد كلابنا السعيدة في أنشطتهم اليومية</p>
+        </a>
+        <a href="booking.html" class="quick-card reveal animate-delay-1">
+          <span class="qc-icon" aria-hidden="true">📅</span>
+          <h4 data-i18n="qc4-title">الحجز والتواصل</h4>
+          <p data-i18n="qc4-desc">احجز مكاناً لكلبك بسهولة أو تواصل مع فريقنا</p>
+        </a>
+        <a href="about.html" class="quick-card reveal animate-delay-2">
+          <span class="qc-icon" aria-hidden="true">💛</span>
+          <h4 data-i18n="qc5-title">عنا</h4>
+          <p data-i18n="qc5-desc">تعرف على قصتنا، فريقنا، ورؤيتنا</p>
+        </a>
+        <a href="booking.html" class="quick-card reveal animate-delay-3"
+          style="background:linear-gradient(135deg,#FEF0DF,#fff); border-color:var(--color-primary-light);">
+          <span class="qc-icon" aria-hidden="true">🐶</span>
+          <h4 data-i18n="qc6-title">احجز الآن</h4>
+          <p data-i18n="qc6-desc">أماكن محدودة — احجز مبكراً لضمان مكان كلبك</p>
+        </a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-banner reveal">
+        <div>
+          <h2 data-i18n="cta-title">كلبك يستحق الأفضل! 🐾</h2>
+          <p data-i18n="cta-desc">احجز الآن واحصل على استشارة مجانية مع طبيبنا البيطري عند أول حجز</p>
+        </div>
+        <div style="display:flex;gap:var(--space-md);flex-wrap:wrap;">
+          <a href="booking.html" class="btn btn-white" data-i18n="cta-btn1">احجز الآن</a>
+          <a href="services.html" class="btn" style="color:white;border:2px solid rgba(255,255,255,0.5);"
+            data-i18n="cta-btn2">خدماتنا</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">🐾 لوفينغ هومز</div>
+          <p class="footer-desc" data-i18n="footer-desc">فندق كلاب فاخر يوفر رعاية متكاملة وحباً حقيقياً لأصدقائك
+            الأوفياء. لأن كلبك يستحق
+            الأفضل دائماً.</p>
+          <div class="footer-social" aria-label="وسائل التواصل الاجتماعي">
+            <a href="#" class="social-icon" aria-label="فيسبوك">📘</a>
+            <a href="#" class="social-icon" aria-label="إنستغرام">📷</a>
+            <a href="#" class="social-icon" aria-label="تويتر">🐦</a>
+            <a href="#" class="social-icon" aria-label="واتساب">💬</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5 data-i18n="footer-pages">الصفحات</h5>
+          <ul>
+            <li><a href="index.html" data-i18n="nav-home">الرئيسية</a></li>
+            <li><a href="facilities.html" data-i18n="nav-facilities">مرافقنا</a></li>
+            <li><a href="services.html" data-i18n="nav-services">خدماتنا</a></li>
+            <li><a href="gallery.html" data-i18n="nav-gallery">معرض الصور</a></li>
+            <li><a href="about.html" data-i18n="nav-about">عنا</a></li>
+                <li><a href="reviews.html" data-i18n="nav-reviews">آراء عملائنا</a></li>
+                <li><a href="rating.html" data-i18n="nav-rating">تقييم الموقع</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5 data-i18n="footer-services">خدماتنا</h5>
+          <ul>
+            <li><a href="services.html" data-i18n="footer-prem">الحزمة المميزة</a></li>
+            <li><a href="services.html" data-i18n="footer-classic">الحزمة الكلاسيكية</a></li>
+            <li><a href="services.html" data-i18n="footer-daily">الحزمة اليومية</a></li>
+            <li><a href="facilities.html" data-i18n="footer-fac">المرافق</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5 data-i18n="footer-contact">تواصل معنا</h5>
+          <ul>
+            <li><a href="tel:+85221234567">📞 +852 2123 4567</a></li>
+            <li><a href="mailto:hello@lovinghomes.com">✉️ hello@lovinghomes.com</a></li>
+            <li><a href="booking.html">📍 Wan Chai، هونج كونج</a></li>
+            <li><a href="booking.html" data-i18n="nav-book">📅 احجز الآن</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="footer-copy">© 2025 لوفينغ هومز — جميع الحقوق محفوظة 🐾</span>
+        <span data-i18n="footer-made">صُنع بـ ❤️ لأصدقائنا ذوي الأربع أرجل</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessibility Button -->
+  <button class="access-btn" id="accessBtn" aria-label="قائمة إمكانية الوصول" aria-expanded="false"
+    aria-controls="accessPanel">
+    ♿
+  </button>
+  <div class="access-panel" id="accessPanel" role="dialog" aria-label="إمكانية الوصول">
+    <h4>إمكانية الوصول</h4>
+    <div class="access-controls">
+      <button class="access-control-btn" data-action="high-contrast" aria-pressed="false">🎨 تباين عالي</button>
+      <button class="access-control-btn" data-action="large-text" aria-pressed="false">🔤 تكبير النص</button>
+      <button class="access-control-btn" data-action="reduce-motion" aria-pressed="false">🎞️ تقليل الحركة</button>
+      <button class="access-control-btn" data-action="reset">↩️ إعادة ضبط</button>
+    </div>
+  </div>
+
+  <!-- Back to top -->
+  <button class="back-top" id="backTop" aria-label="العودة للأعلى">▲</button>
+
+  <script src="main.js"></script>
+</body>
+
+</html>

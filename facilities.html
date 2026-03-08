@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مرافقنا — لوفينغ هومز فندق الكلاب</title>
+    <meta name="description"
+        content="اكتشف مرافق لوفينغ هومز الفاخرة: غرف مجهزة، صالة حلاقة، مراعي خارجية، خدمات بيطرية 24/7 وأكثر." />
+    <link rel="stylesheet" href="main.css" />
+    <style>
+        .page-hero {
+            background: linear-gradient(135deg, #FEF0DF, #EEF7F0);
+            padding: calc(var(--nav-height) + 60px) 0 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-hero::before {
+            content: '🏨';
+            font-size: 12rem;
+            opacity: 0.05;
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        .page-hero .badge {
+            margin-bottom: var(--space-md);
+        }
+
+        .page-hero p {
+            max-width: 560px;
+            margin: var(--space-md) auto 0;
+            font-size: 1.05rem;
+        }
+
+        /* Facilities grid */
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-xl);
+        }
+
+        .facility-card {
+            background: var(--color-card);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            transition: all var(--transition);
+            box-shadow: var(--shadow-card);
+        }
+
+        .facility-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .facility-card-img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+        }
+
+        .facility-card-body {
+            padding: var(--space-lg);
+        }
+
+        .facility-icon-circle {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--color-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: var(--space-md);
+        }
+
+        .facility-card h3 {
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+
+        .facility-card p {
+            font-size: 0.9rem;
+            margin-bottom: var(--space-md);
+        }
+
+        .facility-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        /* Additional facilities */
+        .additional-facilities {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-lg);
+        }
+
+        .add-fac-card {
+            text-align: center;
+            padding: var(--space-xl) var(--space-md);
+            background: white;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border);
+            transition: all var(--transition);
+        }
+
+        .add-fac-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-4px);
+        }
+
+        .add-fac-icon {
+            font-size: 2.5rem;
+            margin-bottom: var(--space-md);
+            display: block;
+        }
+
+        .add-fac-card h4 {
+            color: var(--color-primary-dark);
+            margin-bottom: 6px;
+        }
+
+        .add-fac-card p {
+            font-size: 0.85rem;
+        }
+
+        /* Highlight feature */
+        .feature-highlight {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-2xl);
+            align-items: center;
+        }
+
+        .feature-highlight-img {
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            height: 400px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .feature-highlight-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+            margin-top: var(--space-lg);
+        }
+
+        .feature-list-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-md);
+            padding: var(--space-md);
+            background: var(--color-bg-alt);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--color-border);
+        }
+
+        .feature-list-item .fi-icon {
+            font-size: 1.4rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .feature-list-item h5 {
+            margin-bottom: 4px;
+        }
+
+        .feature-list-item p {
+            font-size: 0.88rem;
+        }
+
+        @media (max-width: 900px) {
+            .facilities-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .additional-facilities {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .feature-highlight {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .facilities-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" role="navigation" aria-label="القائمة الرئيسية">
+        <div class="container">
+            <a href="index.html" class="nav-logo"><span class="paw" aria-hidden="true">🐾</span> لوفينغ هومز</a>
+            <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="navMenu"
+                aria-label="فتح القائمة">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu" role="menubar">
+        <li role="none"><a href="index.html" class="nav-link" role="menuitem" data-i18n="nav-home">الرئيسية</a></li>
+        <li role="none"><a href="facilities.html" class="nav-link active" role="menuitem" data-i18n="nav-facilities">مرافقنا</a></li>
+        <li role="none"><a href="services.html" class="nav-link" role="menuitem" data-i18n="nav-services">خدماتنا</a></li>
+        <li role="none"><a href="gallery.html" class="nav-link" role="menuitem" data-i18n="nav-gallery">معرض الصور</a></li>
+        <li role="none"><a href="about.html" class="nav-link" role="menuitem" data-i18n="nav-about">عنا</a></li>
+        <li role="none"><a href="reviews.html" class="nav-link" role="menuitem" data-i18n="nav-reviews">آراء عملائنا</a></li>
+        <li role="none"><a href="rating.html" class="nav-link" role="menuitem" data-i18n="nav-rating">تقييم الموقع</a></li>
+        <li role="none"><a href="booking.html" class="nav-link nav-cta" role="menuitem" data-i18n="nav-book">احجز الآن 🐶</a></li>
+      </ul>
+            <button class="settings-btn" id="settingsBtn" aria-label="الإعدادات" aria-expanded="false"
+                aria-controls="settingsPanel">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path
+                        d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.92c.04-.34.07-.69.07-1.08s-.03-.74-.07-1.08l2.32-1.82c.21-.16.27-.46.13-.7l-2.2-3.82c-.13-.24-.42-.32-.66-.24l-2.74 1.1c-.57-.44-1.18-.79-1.85-1.05l-.41-2.92c-.05-.26-.27-.46-.55-.46H9.79c-.27 0-.5.2-.54.46l-.41 2.92c-.67.26-1.28.61-1.85 1.05l-2.74-1.1c-.24-.08-.53 0-.66.24l-2.2 3.82c-.14.24-.08.54.13.7l2.32 1.82c-.04.34-.07.69-.07 1.08s.03.74.07 1.08L2.52 14.4c-.21.16-.27.46-.13.7l2.2 3.82c.13.24.42.32.66.24l2.74-1.1c.57.44 1.18.79 1.85 1.05l.41 2.92c.04.26.27.46.54.46h4.41c.27 0 .5-.2.54-.46l.41-2.92c.67-.26 1.28-.61 1.85-1.05l2.74 1.1c.24.08.53 0 .66-.24l2.2-3.82c.14-.24.08-.54-.13-.7l-2.32-1.82z" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Settings Panel -->
+    <div class="settings-panel" id="settingsPanel" role="dialog" aria-label="الإعدادات" aria-modal="false">
+        <div class="settings-panel-header">
+            <h4 data-i18n="settings-title">الإعدادات</h4>
+            <button class="settings-close" id="settingsClose" aria-label="إغلاق">✕</button>
+        </div>
+        <div class="settings-section">
+            <div class="toggle-row" id="darkModeToggle" role="button" aria-pressed="false" tabindex="0">
+                <span class="toggle-row-label" data-i18n="dark-mode-label">🌙 الوضع الليلي</span>
+                <div class="toggle-switch" aria-hidden="true">
+                    <div class="toggle-track"></div>
+                    <div class="toggle-thumb"></div>
+                </div>
+            </div>
+        </div>
+        <div class="settings-section">
+            <span class="settings-label" data-i18n="lang-label">اللغة</span>
+            <div class="lang-selector">
+                <button class="lang-btn active" data-lang="ar">🇸🇦 العربية</button>
+                <button class="lang-btn" data-lang="en">🇬🇧 English</button>
+            </div>
+        </div>
+        <div class="settings-section">
+            <span class="settings-label" data-i18n="font-label">حجم الخط</span>
+            <div class="font-slider-container">
+                <div class="font-slider-labels"><span data-i18n="font-small">صغير</span><span
+                        data-i18n="font-large">كبير</span></div>
+                <div class="font-size-steps" role="group">
+                    <button class="font-step-btn" data-level="1"></button><button class="font-step-btn"
+                        data-level="2"></button>
+                    <button class="font-step-btn" data-level="3"></button><button class="font-step-btn filled"
+                        data-level="4"></button>
+                    <button class="font-step-btn" data-level="5"></button><button class="font-step-btn"
+                        data-level="6"></button>
+                    <button class="font-step-btn" data-level="7"></button><button class="font-step-btn"
+                        data-level="8"></button>
+                    <button class="font-step-btn" data-level="9"></button><button class="font-step-btn"
+                        data-level="10"></button>
+                </div>
+                <div class="font-size-actions">
+                    <button class="font-action-btn" id="fontMinus">−</button>
+                    <span class="font-size-value" id="fontSizeValue">100%</span>
+                    <button class="font-action-btn" id="fontPlus">+</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Hero -->
+    <section class="page-hero" aria-labelledby="facilities-heading">
+        <div class="container">
+            <span class="badge animate-fade-in">🏨 مرافقنا</span>
+            <h1 id="facilities-heading" class="animate-fade-in animate-delay-1">مرافق تليق بأفضل الأصدقاء</h1>
+            <p class="animate-fade-in animate-delay-2">
+                وفرنا لكلابنا أرقى المرافق الحديثة المصممة خصيصاً لراحتهم وسلامتهم وسعادتهم
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Facilities -->
+    <section class="section" aria-labelledby="main-facilities-heading">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="badge">المرافق الرئيسية</span>
+                <h2 id="main-facilities-heading">كل ما يحلم به كلبك</h2>
+                <p>موارد عالمية المستوى لضمان أسعد وأكثر إقامة مريحة</p>
+            </div>
+            <div class="facilities-grid">
+
+                <article class="facility-card reveal">
+                    <img class="facility-card-img" src="assets/hero.png" alt="غرفة فندقية مجهزة للكلاب"
+                        loading="lazy" />
+                    <div class="facility-card-body">
+                        <div class="facility-icon-circle" aria-hidden="true">🛏️</div>
+                        <h3>غرف مجهزة بالكامل</h3>
+                        <p>غرف فاخرة مزودة بتدفئة وتبريد تحت الأرضية، سرير مريح، وتلفزيون لإبقاء كلبك مرتاحاً طوال
+                            إقامته.</p>
+                        <div class="facility-tags">
+                            <span class="tag tag-orange">تدفئة تحت الأرضية</span>
+                            <span class="tag tag-blue">تلفزيون</span>
+                            <span class="tag tag-green">تبريد صيفي</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="facility-card reveal animate-delay-1">
+                    <img class="facility-card-img" src="assets/facility_grooming.png" alt="صالة حلاقة ومنتجع للكلاب"
+                        loading="lazy" />
+                    <div class="facility-card-body">
+                        <div class="facility-icon-circle" aria-hidden="true">✂️</div>
+                        <h3>صالة الحلاقة والمنتجع</h3>
+                        <p>صالة حلاقة احترافية مع خدمات تنظيف وتجميل متكاملة، يعود كلبك دائماً أكثر أناقةً وانتعاشاً.
+                        </p>
+                        <div class="facility-tags">
+                            <span class="tag tag-orange">حلاقة احترافية</span>
+                            <span class="tag tag-green">تنظيف وتجميل</span>
+                            <span class="tag tag-blue">منتجع صحي</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="facility-card reveal animate-delay-2">
+                    <img class="facility-card-img" src="assets/facility_outdoor.png" alt="مراعي خارجية للكلاب"
+                        loading="lazy" />
+                    <div class="facility-card-body">
+                        <div class="facility-icon-circle" aria-hidden="true">🌿</div>
+                        <h3>مراعي خارجية آمنة</h3>
+                        <p>مساحات خضراء واسعة محاطة بسياج آمن، مثالية للركض واللعب والاسترخاء تحت أشعة الشمس الدافئة.
+                        </p>
+                        <div class="facility-tags">
+                            <span class="tag tag-green">مساحة واسعة</span>
+                            <span class="tag tag-orange">سياج آمن</span>
+                            <span class="tag tag-blue">عشب طبيعي</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="facility-card reveal">
+                    <img class="facility-card-img" src="assets/facility_indoor.png" alt="حظيرة لعب داخلية"
+                        loading="lazy" />
+                    <div class="facility-card-body">
+                        <div class="facility-icon-circle" aria-hidden="true">🎮</div>
+                        <h3>حظيرة اللعب الداخلية</h3>
+                        <p>منطقة لعب داخلية مجهزة بألعاب وأنشطة متنوعة، تعمل على مدار الساعة بغض النظر عن الطقس.</p>
+                        <div class="facility-tags">
+                            <span class="tag tag-orange">ألعاب تفاعلية</span>
+                            <span class="tag tag-green">متوفرة 24/7</span>
+                            <span class="tag tag-blue">آمنة ومراقبة</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="facility-card reveal animate-delay-1">
+                    <img class="facility-card-img" src="assets/facility_vet.png" alt="خدمات بيطرية على مدار الساعة"
+                        loading="lazy" />
+                    <div class="facility-card-body">
+                        <div class="facility-icon-circle" aria-hidden="true">🏥</div>
+                        <h3>خدمات بيطرية 24/7</h3>
+                        <p>طاقم بيطري متخصص يعمل على مدار الساعة لضمان صحة وسلامة كلبك في أي وقت ومع أي حالة.</p>
+                        <div class="facility-tags">
+                            <span class="tag tag-green">طوارئ على مدار الساعة</span>
+                            <span class="tag tag-orange">كشف دوري</span>
+                            <span class="tag tag-blue">دواء وعلاج</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="facility-card reveal animate-delay-2">
+                    <img class="facility-card-img" src="assets/team.png" alt="فريق الرعاية" loading="lazy" />
+                    <div class="facility-card-body">
+                        <div class="facility-icon-circle" aria-hidden="true">👥</div>
+                        <h3>فريق الرعاية المتخصص</h3>
+                        <p>مدربون محترفون ومتخصصون في رعاية الحيوانات الأليفة، يضمنون حصول كلبك على الاهتمام الكافي.</p>
+                        <div class="facility-tags">
+                            <span class="tag tag-orange">مدربون محترفون</span>
+                            <span class="tag tag-green">رعاية شخصية</span>
+                            <span class="tag tag-blue">متاحون 24/7</span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Highlight - Vet -->
+    <section class="section section-alt" aria-labelledby="vet-heading">
+        <div class="container">
+            <div class="feature-highlight">
+                <div class="reveal-left">
+                    <span class="badge">الرعاية الصحية</span>
+                    <h2 id="vet-heading">صحة كلبك أولويتنا القصوى</h2>
+                    <p style="margin: var(--space-md) 0;">
+                        نؤمن بأن الرعاية الصحية هي الأساس لكل إقامة ناجحة. طاقمنا البيطري المتخصص يراقب
+                        كل كلب بعناية ويتدخل فوراً عند الحاجة.
+                    </p>
+                    <div class="feature-list">
+                        <div class="feature-list-item">
+                            <span class="fi-icon" aria-hidden="true">🩺</span>
+                            <div>
+                                <h5>فحص يومي دوري</h5>
+                                <p>يخضع كل كلب لفحص صحي يومي للتأكد من صحته وراحته</p>
+                            </div>
+                        </div>
+                        <div class="feature-list-item">
+                            <span class="fi-icon" aria-hidden="true">💊</span>
+                            <div>
+                                <h5>إدارة الأدوية</h5>
+                                <p>نهتم بتناول أدوية كلبك في مواعيدها إذا كان يحتاج لأدوية منتظمة</p>
+                            </div>
+                        </div>
+                        <div class="feature-list-item">
+                            <span class="fi-icon" aria-hidden="true">🚑</span>
+                            <div>
+                                <h5>طوارئ على الفور</h5>
+                                <p>طاقم الطوارئ البيطري جاهز للتدخل الفوري في أي حالة طارئة 24/7</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-highlight-img reveal-right">
+                    <img src="assets/facility_vet.png" alt="طاقم بيطري يفحص كلباً" loading="lazy" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Additional Facilities -->
+    <section class="section" aria-labelledby="additional-heading">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="badge">مرافق إضافية</span>
+                <h2 id="additional-heading">مزيد من الأنشطة والمتعة</h2>
+                <p>لأننا نريد لكلبك تجربة لا تُنسى في كل زيارة</p>
+            </div>
+            <div class="additional-facilities">
+                <div class="add-fac-card reveal">
+                    <span class="add-fac-icon" aria-hidden="true">🌲</span>
+                    <h4>التمشية في الغابات</h4>
+                    <p>جولات يومية في مسارات الطبيعة المحيطة بالفندق</p>
+                </div>
+                <div class="add-fac-card reveal animate-delay-1">
+                    <span class="add-fac-icon" aria-hidden="true">🌱</span>
+                    <h4>مساحة عشب خاصة</h4>
+                    <p>مساحة عشب مخصصة لكل كلب لضمان الخصوصية والحرية</p>
+                </div>
+                <div class="add-fac-card reveal animate-delay-2">
+                    <span class="add-fac-icon" aria-hidden="true">📹</span>
+                    <h4>مراقبة الحيوانات الأليفة</h4>
+                    <p>كاميرات مراقبة مستمرة لإبقائك على اطلاع بأحوال كلبك</p>
+                </div>
+                <div class="add-fac-card reveal animate-delay-3">
+                    <span class="add-fac-icon" aria-hidden="true">🏊</span>
+                    <h4>حوض السباحة</h4>
+                    <p>حوض سباحة ضحل آمن للكلاب المحبة للماء في فصل الصيف</p>
+                </div>
+                <div class="add-fac-card reveal">
+                    <span class="add-fac-icon" aria-hidden="true">🍖</span>
+                    <h4>وجبات صحية متوازنة</h4>
+                    <p>قائمة طعام متنوعة ومتوازنة معدة من قبل متخصصين في تغذية الحيوانات</p>
+                </div>
+                <div class="add-fac-card reveal animate-delay-1">
+                    <span class="add-fac-icon" aria-hidden="true">😴</span>
+                    <h4>غرفة الهدوء</h4>
+                    <p>غرفة مخصصة للكلاب التي تحتاج هدوءاً وراحة خاصة أو تعاني من قلق</p>
+                </div>
+                <div class="add-fac-card reveal animate-delay-2">
+                    <span class="add-fac-icon" aria-hidden="true">🎵</span>
+                    <h4>موسيقى مهدئة</h4>
+                    <p>ألحان موسيقية مهدئة تُشغَّل في الغرف لتريح الكلاب وتهدئ قلقهم</p>
+                </div>
+                <div class="add-fac-card reveal animate-delay-3">
+                    <span class="add-fac-icon" aria-hidden="true">📸</span>
+                    <h4>تحديثات صور يومية</h4>
+                    <p>نرسل لك صور يومية لكلبك حتى تطمئن على سعادته وراحته</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="highlight-box reveal">
+                <h2>هل أنت مستعد لحجز إقامة كلبك؟</h2>
+                <p style="margin: var(--space-md) 0; font-size: 1.1rem; color: var(--color-text-muted);">
+                    تواصل معنا الآن واحجز مكاناً في أكثر فندق كلاب محبةً في المدينة
+                </p>
+                <div class="paw-divider" aria-hidden="true">🐾 🐾 🐾</div>
+                <div style="display:flex;gap:var(--space-md);justify-content:center;flex-wrap:wrap;">
+                    <a href="booking.html" class="btn btn-primary">📅 احجز الآن</a>
+                    <a href="services.html" class="btn btn-secondary">✨ تعرف على خدماتنا</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">🐾 لوفينغ هومز</div>
+                    <p class="footer-desc">فندق كلاب فاخر يوفر رعاية متكاملة وحباً حقيقياً لأصدقائك الأوفياء.</p>
+                    <div class="footer-social" aria-label="وسائل التواصل الاجتماعي">
+                        <a href="#" class="social-icon" aria-label="فيسبوك">📘</a>
+                        <a href="#" class="social-icon" aria-label="إنستغرام">📷</a>
+                        <a href="#" class="social-icon" aria-label="واتساب">💬</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h5>الصفحات</h5>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="facilities.html">مرافقنا</a></li>
+                        <li><a href="services.html">خدماتنا</a></li>
+                        <li><a href="gallery.html">معرض الصور</a></li>
+                        <li><a href="about.html">عنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>تواصل معنا</h5>
+                    <ul>
+                        <li><a href="tel:+966501234567">📞 +966 50 123 4567</a></li>
+                        <li><a href="mailto:hello@lovinghomes.com">✉️ hello@lovinghomes.com</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>أوقات العمل</h5>
+                    <ul>
+                        <li><a href="#">🕐 متاحون 24/7</a></li>
+                        <li><a href="booking.html">📅 احجز الآن</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 لوفينغ هومز — جميع الحقوق محفوظة 🐾</span>
+            </div>
+        </div>
+    </footer>
+
+    <button class="access-btn" id="accessBtn" aria-label="إمكانية الوصول" aria-expanded="false"
+        aria-controls="accessPanel">♿</button>
+    <div class="access-panel" id="accessPanel" role="dialog" aria-label="إمكانية الوصول">
+        <h4>إمكانية الوصول</h4>
+        <div class="access-controls">
+            <button class="access-control-btn" data-action="high-contrast">🎨 تباين عالي</button>
+            <button class="access-control-btn" data-action="large-text">🔤 تكبير النص</button>
+            <button class="access-control-btn" data-action="reduce-motion">🎞️ تقليل الحركة</button>
+            <button class="access-control-btn" data-action="reset">↩️ إعادة ضبط</button>
+        </div>
+    </div>
+    <button class="back-top" id="backTop" aria-label="العودة للأعلى">▲</button>
+    <script src="main.js"></script>
+</body>
+
+</html>
+

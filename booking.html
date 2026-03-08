@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>الحجز والتواصل — لوفينغ هومز</title>
+    <meta name="description" content="احجز مكاناً لكلبك في فندق لوفينغ هومز أو تواصل مع فريقنا المتخصص بكل سهولة." />
+    <link rel="stylesheet" href="main.css" />
+    <style>
+        .page-hero {
+            background: linear-gradient(135deg, #FEF0DF, #EEF7F0);
+            padding: calc(var(--nav-height) + 60px) 0 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-hero::before {
+            content: '📅';
+            font-size: 12rem;
+            opacity: 0.05;
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        /* Main grid */
+        .booking-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: var(--space-2xl);
+            align-items: start;
+        }
+
+        /* Form */
+        .booking-form-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--color-border);
+        }
+
+        .booking-form-card h2 {
+            margin-bottom: var(--space-xs);
+        }
+
+        .booking-form-card>p {
+            margin-bottom: var(--space-xl);
+        }
+
+        .form-group {
+            margin-bottom: var(--space-lg);
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            font-size: 0.88rem;
+            color: var(--color-text);
+            margin-bottom: 7px;
+        }
+
+        .form-group label .req {
+            color: var(--color-primary);
+            margin-right: 2px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 13px 16px;
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-md);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            color: var(--color-text);
+            background: var(--color-bg);
+            transition: border-color var(--transition), background var(--transition);
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--color-primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(201, 125, 78, 0.12);
+        }
+
+        .form-control::placeholder {
+            color: var(--color-text-light);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        select.form-control {
+            cursor: pointer;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-md);
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 16px;
+            border-radius: var(--radius-full);
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+            color: white;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 4px 20px rgba(201, 125, 78, 0.40);
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+        }
+
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(201, 125, 78, 0.50);
+        }
+
+        .form-note {
+            font-size: 0.82rem;
+            color: var(--color-text-light);
+            text-align: center;
+            margin-top: var(--space-md);
+        }
+
+        .form-section-title {
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            color: var(--color-primary-dark);
+            border-bottom: 2px solid var(--color-border);
+            padding-bottom: var(--space-xs);
+            margin: var(--space-lg) 0 var(--space-md);
+        }
+
+        /* Sidebar */
+        .contact-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-lg);
+        }
+
+        .contact-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            box-shadow: var(--shadow-card);
+            border: 1px solid var(--color-border);
+        }
+
+        .contact-card h3 {
+            margin-bottom: var(--space-md);
+            font-size: 1.1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-md);
+            padding: var(--space-sm) 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-md);
+            background: var(--color-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-item-label {
+            font-size: 0.78rem;
+            color: var(--color-text-light);
+        }
+
+        .contact-item-value {
+            font-weight: 700;
+            font-size: 0.92rem;
+            color: var(--color-text);
+        }
+
+        .contact-item-value a {
+            color: var(--color-primary-dark);
+        }
+
+        /* Map placeholder */
+        .map-placeholder {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--color-bg-alt), var(--color-accent));
+            border-radius: var(--radius-lg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            border: 2px solid var(--color-border);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .map-placeholder p {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            margin-top: 8px;
+        }
+
+        .map-link {
+            display: block;
+            text-align: center;
+            margin-top: var(--space-sm);
+            color: var(--color-primary-dark);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        /* Hours table */
+        .hours-table {
+            width: 100%;
+            font-size: 0.88rem;
+        }
+
+        .hours-table td {
+            padding: 6px 0;
+            color: var(--color-text-muted);
+        }
+
+        .hours-table td:last-child {
+            font-weight: 700;
+            color: var(--color-secondary);
+            text-align: left;
+        }
+
+        .badge-open {
+            display: inline-block;
+            background: #d3eedd;
+            color: #2d6b42;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: var(--radius-full);
+            margin-right: 4px;
+        }
+
+        /* Direct message card */
+        .msg-card {
+            background: linear-gradient(135deg, var(--color-secondary), #3a6147);
+            color: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            text-align: center;
+        }
+
+        .msg-card h3 {
+            color: white;
+            margin-bottom: var(--space-sm);
+        }
+
+        .msg-card p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.9rem;
+            margin-bottom: var(--space-md);
+        }
+
+        @media (max-width: 900px) {
+            .booking-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" role="navigation" aria-label="القائمة الرئيسية">
+        <div class="container">
+            <a href="index.html" class="nav-logo"><span class="paw" aria-hidden="true">🐾</span> لوفينغ هومز</a>
+            <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="navMenu"
+                aria-label="فتح القائمة">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu" role="menubar">
+        <li role="none"><a href="index.html" class="nav-link" role="menuitem" data-i18n="nav-home">الرئيسية</a></li>
+        <li role="none"><a href="facilities.html" class="nav-link" role="menuitem" data-i18n="nav-facilities">مرافقنا</a></li>
+        <li role="none"><a href="services.html" class="nav-link" role="menuitem" data-i18n="nav-services">خدماتنا</a></li>
+        <li role="none"><a href="gallery.html" class="nav-link" role="menuitem" data-i18n="nav-gallery">معرض الصور</a></li>
+        <li role="none"><a href="about.html" class="nav-link" role="menuitem" data-i18n="nav-about">عنا</a></li>
+        <li role="none"><a href="reviews.html" class="nav-link" role="menuitem" data-i18n="nav-reviews">آراء عملائنا</a></li>
+        <li role="none"><a href="rating.html" class="nav-link" role="menuitem" data-i18n="nav-rating">تقييم الموقع</a></li>
+        <li role="none"><a href="booking.html" class="nav-link active nav-cta" role="menuitem" data-i18n="nav-book">احجز الآن 🐶</a></li>
+      </ul>
+            <button class="settings-btn" id="settingsBtn" aria-label="الإعدادات" aria-expanded="false"
+                aria-controls="settingsPanel">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path
+                        d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.92c.04-.34.07-.69.07-1.08s-.03-.74-.07-1.08l2.32-1.82c.21-.16.27-.46.13-.7l-2.2-3.82c-.13-.24-.42-.32-.66-.24l-2.74 1.1c-.57-.44-1.18-.79-1.85-1.05l-.41-2.92c-.05-.26-.27-.46-.55-.46H9.79c-.27 0-.5.2-.54.46l-.41 2.92c-.67.26-1.28.61-1.85 1.05l-2.74-1.1c-.24-.08-.53 0-.66.24l-2.2 3.82c-.14.24-.08.54.13.7l2.32 1.82c-.04.34-.07.69-.07 1.08s.03.74.07 1.08L2.52 14.4c-.21.16-.27.46-.13.7l2.2 3.82c.13.24.42.32.66.24l2.74-1.1c.57.44 1.18.79 1.85 1.05l.41 2.92c.04.26.27.46.54.46h4.41c.27 0 .5-.2.54-.46l.41-2.92c.67-.26 1.28-.61 1.85-1.05l2.74 1.1c.24.08.53 0 .66-.24l2.2-3.82c.14-.24.08-.54-.13-.7l-2.32-1.82z" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Settings Panel -->
+    <div class="settings-panel" id="settingsPanel" role="dialog" aria-label="الإعدادات" aria-modal="false">
+        <div class="settings-panel-header">
+            <h4 data-i18n="settings-title">الإعدادات</h4>
+            <button class="settings-close" id="settingsClose" aria-label="إغلاق">✕</button>
+        </div>
+        <div class="settings-section">
+            <div class="toggle-row" id="darkModeToggle" role="button" aria-pressed="false" tabindex="0">
+                <span class="toggle-row-label" data-i18n="dark-mode-label">🌙 الوضع الليلي</span>
+                <div class="toggle-switch" aria-hidden="true">
+                    <div class="toggle-track"></div>
+                    <div class="toggle-thumb"></div>
+                </div>
+            </div>
+        </div>
+        <div class="settings-section">
+            <span class="settings-label" data-i18n="lang-label">اللغة</span>
+            <div class="lang-selector">
+                <button class="lang-btn active" data-lang="ar">🇸🇦 العربية</button>
+                <button class="lang-btn" data-lang="en">🇬🇧 English</button>
+            </div>
+        </div>
+        <div class="settings-section">
+            <span class="settings-label" data-i18n="font-label">حجم الخط</span>
+            <div class="font-slider-container">
+                <div class="font-slider-labels"><span data-i18n="font-small">صغير</span><span
+                        data-i18n="font-large">كبير</span></div>
+                <div class="font-size-steps" role="group">
+                    <button class="font-step-btn" data-level="1"></button><button class="font-step-btn"
+                        data-level="2"></button>
+                    <button class="font-step-btn" data-level="3"></button><button class="font-step-btn filled"
+                        data-level="4"></button>
+                    <button class="font-step-btn" data-level="5"></button><button class="font-step-btn"
+                        data-level="6"></button>
+                    <button class="font-step-btn" data-level="7"></button><button class="font-step-btn"
+                        data-level="8"></button>
+                    <button class="font-step-btn" data-level="9"></button><button class="font-step-btn"
+                        data-level="10"></button>
+                </div>
+                <div class="font-size-actions">
+                    <button class="font-action-btn" id="fontMinus">−</button>
+                    <span class="font-size-value" id="fontSizeValue">100%</span>
+                    <button class="font-action-btn" id="fontPlus">+</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Hero -->
+    <section class="page-hero" aria-labelledby="booking-heading">
+        <div class="container">
+            <span class="badge animate-fade-in">📅 الحجز والتواصل</span>
+            <h1 id="booking-heading" class="animate-fade-in animate-delay-1">احجز مكاناً لكلبك اليوم</h1>
+            <p class="animate-fade-in animate-delay-2">أكمل نموذج الحجز أو تواصل مع فريقنا — نرد خلال أقل من ساعة!</p>
+        </div>
+    </section>
+
+    <!-- Booking + Contact -->
+    <section class="section">
+        <div class="container">
+            <div class="booking-grid">
+
+                <!-- Booking Form -->
+                <div class="booking-form-card reveal-left">
+                    <h2>نموذج الحجز</h2>
+                    <p>أكمل البيانات أدناه وسنتواصل معك للتأكيد</p>
+
+                    <form id="bookingForm" novalidate>
+                        <p class="form-section-title">📋 بيانات صاحب الكلب</p>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="ownerName">الاسم الكامل <span class="req"
+                                        aria-label="مطلوب">*</span></label>
+                                <input type="text" id="ownerName" name="ownerName" class="form-control"
+                                    placeholder="مثال: خالد العتيبي" required autocomplete="name" />
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">رقم الهاتف <span class="req" aria-label="مطلوب">*</span></label>
+                                <input type="tel" id="phone" name="phone" class="form-control"
+                                    placeholder="+852 9X XX XXXX" required autocomplete="tel" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني <span class="req" aria-label="مطلوب">*</span></label>
+                            <input type="email" id="email" name="email" class="form-control"
+                                placeholder="example@email.com" required autocomplete="email" />
+                        </div>
+
+                        <p class="form-section-title">🐕 بيانات الكلب</p>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="dogName">اسم الكلب <span class="req" aria-label="مطلوب">*</span></label>
+                                <input type="text" id="dogName" name="dogName" class="form-control"
+                                    placeholder="مثال: بودي" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="dogBreed">سلالة الكلب</label>
+                                <input type="text" id="dogBreed" name="dogBreed" class="form-control"
+                                    placeholder="مثال: جولدن ريتريفر" />
+                            </div>
+                        </div>
+
+                        <p class="form-section-title">📦 تفاصيل الحجز</p>
+                        <div class="form-group">
+                            <label for="package">نوع الحزمة <span class="req" aria-label="مطلوب">*</span></label>
+                            <select id="package" name="package" class="form-control" required>
+                                <option value="" disabled selected>اختر الحزمة المناسبة</option>
+                                <option value="premium">👑 الحزمة المميزة — من 150 ريال/يوم</option>
+                                <option value="classic">🌟 الحزمة الكلاسيكية — من 90 ريال/يوم</option>
+                                <option value="daily">☀️ الحزمة اليومية — من 55 ريال/يوم</option>
+                                <option value="custom">🐕 حزمة مخصصة (سيتواصل معك فريقنا)</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="checkIn">تاريخ الوصول <span class="req" aria-label="مطلوب">*</span></label>
+                                <input type="date" id="checkIn" name="checkIn" class="form-control" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="checkOut">تاريخ المغادرة <span class="req"
+                                        aria-label="مطلوب">*</span></label>
+                                <input type="date" id="checkOut" name="checkOut" class="form-control" required />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="notes">ملاحظات إضافية</label>
+                            <textarea id="notes" name="notes" class="form-control"
+                                placeholder="أي معلومات إضافية عن كلبك: حالات صحية خاصة، أدوية، تفضيلات الطعام..."
+                                rows="4"></textarea>
+                        </div>
+
+                        <button type="submit" class="form-submit" id="submitBtn">
+                            <span>📅</span> إرسال طلب الحجز
+                        </button>
+                        <p class="form-note">🔒 بياناتك محمية وآمنة — نرد خلال أقل من ساعة في أوقات العمل</p>
+                    </form>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="contact-sidebar reveal-right">
+
+                    <!-- Contact Info -->
+                    <div class="contact-card">
+                        <h3>📞 معلومات التواصل</h3>
+                        <div class="contact-item">
+                            <div class="contact-icon" aria-hidden="true">📞</div>
+                            <div>
+                                <div class="contact-item-label">رقم الهاتف</div>
+                                <div class="contact-item-value"><a href="tel:+85221234567">+852 2123 4567</a></div>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon" aria-hidden="true">✉️</div>
+                            <div>
+                                <div class="contact-item-label">البريد الإلكتروني</div>
+                                <div class="contact-item-value"><a
+                                        href="mailto:hello@lovinghomes.com">hello@lovinghomes.com</a></div>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon" aria-hidden="true">📍</div>
+                            <div>
+                                <div class="contact-item-label">العنوان</div>
+                                <div class="contact-item-value">Wan Chai، هونج كونج SAR</div>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon" aria-hidden="true">💬</div>
+                            <div>
+                                <div class="contact-item-label">واتساب</div>
+                                <div class="contact-item-value"><a href="https://wa.me/85221234567">+852 2123
+                                        4567</a></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map -->
+                    <div class="contact-card">
+                        <h3>🗺️ موقعنا</h3>
+                        <div class="map-placeholder" role="img" aria-label="خريطة موقع فندق لوفينغ هومز">
+                            <span aria-hidden="true">🗺️</span>
+                            <p>Wan Chai، هونج كونج</p>
+                        </div>
+                        <a href="https://maps.google.com" target="_blank" rel="noopener" class="map-link">
+                            📍 فتح في خرائط جوجل ↗
+                        </a>
+                    </div>
+
+                    <!-- Hours -->
+                    <div class="contact-card">
+                        <h3>🕐 أوقات العمل</h3>
+                        <table class="hours-table" aria-label="جدول أوقات العمل">
+                            <tbody>
+                                <tr>
+                                    <td>الاستقبال والتسجيل</td>
+                                    <td><span class="badge-open">مفتوح</span> 8ص–8م</td>
+                                </tr>
+                                <tr>
+                                    <td>الرعاية والأنشطة</td>
+                                    <td><span class="badge-open">24/7</span></td>
+                                </tr>
+                                <tr>
+                                    <td>الخدمات البيطرية</td>
+                                    <td><span class="badge-open">مفتوح</span> 24/7</td>
+                                </tr>
+                                <tr>
+                                    <td>صالة الحلاقة</td>
+                                    <td><span class="badge-open">مفتوح</span> 9ص–6م</td>
+                                </tr>
+                                <tr>
+                                    <td>الطوارئ</td>
+                                    <td><span class="badge-open">مفتوح</span> 24/7</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Direct message -->
+                    <div class="msg-card">
+                        <h3>💬 راسلنا مباشرة</h3>
+                        <p>لديك سؤال أو استفسار؟ فريقنا جاهز للمساعدة الفورية</p>
+                        <a href="https://wa.me/85221234567" target="_blank" rel="noopener" class="btn"
+                            style="background:white;color:var(--color-secondary);font-weight:700;width:100%;justify-content:center;">
+                            💬 راسلنا على واتساب
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">🐾 لوفينغ هومز</div>
+                    <p class="footer-desc">فندق كلاب فاخر يوفر رعاية متكاملة وحباً حقيقياً.</p>
+                    <div class="footer-social" aria-label="وسائل التواصل الاجتماعي">
+                        <a href="#" class="social-icon" aria-label="فيسبوك">📘</a>
+                        <a href="#" class="social-icon" aria-label="إنستغرام">📷</a>
+                        <a href="#" class="social-icon" aria-label="واتساب">💬</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h5>الصفحات</h5>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="facilities.html">مرافقنا</a></li>
+                        <li><a href="services.html">خدماتنا</a></li>
+                        <li><a href="gallery.html">معرض الصور</a></li>
+                        <li><a href="about.html">عنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>تواصل معنا</h5>
+                    <ul>
+                        <li><a href="tel:+85221234567">📞 +852 2123 4567</a></li>
+                        <li><a href="mailto:hello@lovinghomes.com">✉️ hello@lovinghomes.com</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>حزمنا</h5>
+                    <ul>
+                        <li><a href="services.html">الحزمة المميزة</a></li>
+                        <li><a href="services.html">الحزمة الكلاسيكية</a></li>
+                        <li><a href="services.html">الحزمة اليومية</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom"><span>© 2025 لوفينغ هومز 🐾</span></div>
+        </div>
+    </footer>
+
+    <button class="access-btn" id="accessBtn" aria-label="إمكانية الوصول" aria-expanded="false"
+        aria-controls="accessPanel">♿</button>
+    <div class="access-panel" id="accessPanel" role="dialog" aria-label="إمكانية الوصول">
+        <h4>إمكانية الوصول</h4>
+        <div class="access-controls">
+            <button class="access-control-btn" data-action="high-contrast">🎨 تباين عالي</button>
+            <button class="access-control-btn" data-action="large-text">🔤 تكبير النص</button>
+            <button class="access-control-btn" data-action="reduce-motion">🎞️ تقليل الحركة</button>
+            <button class="access-control-btn" data-action="reset">↩️ إعادة ضبط</button>
+        </div>
+    </div>
+    <button class="back-top" id="backTop" aria-label="العودة للأعلى">▲</button>
+
+    <script src="main.js"></script>
+    <script>
+        (function () {
+            // Set min date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('checkIn').min = today;
+            document.getElementById('checkOut').min = today;
+            document.getElementById('checkIn').addEventListener('change', function () {
+                document.getElementById('checkOut').min = this.value;
+            });
+
+            // Form submission
+            document.getElementById('bookingForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                const btn = document.getElementById('submitBtn');
+                const required = this.querySelectorAll('[required]');
+                let valid = true;
+                required.forEach(field => {
+                    field.style.borderColor = '';
+                    if (!field.value.trim()) {
+                        field.style.borderColor = '#e05252';
+                        field.focus();
+                        valid = false;
+                    }
+                });
+                if (!valid) {
+                    window.showToast('يرجى ملء جميع الحقول المطلوبة ⚠️', 'error');
+                    return;
+                }
+                // Simulate success
+                btn.innerHTML = '⏳ جارٍ الإرسال...';
+                btn.disabled = true;
+                setTimeout(() => {
+                    btn.innerHTML = '✅ تم الإرسال! سنتواصل معك قريباً';
+                    btn.style.background = 'linear-gradient(135deg, var(--color-secondary), #3a6147)';
+                    window.showToast('🎉 تم استلام طلب الحجز! سنتواصل معك خلال ساعة.', 'success');
+                    // Scroll to top of form
+                    document.querySelector('.booking-form-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    setTimeout(() => {
+                        btn.innerHTML = '<span>📅</span> إرسال طلب حجز جديد';
+                        btn.style.background = '';
+                        btn.disabled = false;
+                        document.getElementById('bookingForm').reset();
+                    }, 5000);
+                }, 1800);
+            });
+        })();
+    </script>
+</body>
+
+</html>
+
